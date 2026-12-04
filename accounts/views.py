@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.mail import send_mail
 from django.conf import settings
 from .models import Profile
+import requests
 
 # 1. REGISTER VIEW
 def register_view(request):
@@ -72,6 +73,7 @@ def logout_view(request):
 
 
 # 4. FORGOT PASSWORD VIEW
+
 def forgot_password_view(request):
     if request.method == 'POST':
         email = request.POST.get('email', '').strip().lower()
@@ -79,21 +81,57 @@ def forgot_password_view(request):
 
         if user:
             otp = str(random.randint(1000, 9999))
-            request.session['reset_user_id'] = user.id
-            request.session['reset_otp'] = otp
 
-            subject = "Password Reset Verification Code"
-            message = f"Your 4-digit OTP to reset password is: {otp}"
-            send_mail(subject, message, settings.EMAIL_HOST_USER, [email])
+            url = "https://api.brevo.com/v3/smtp/email"
 
-            messages.success(request, "OTP sent to your email address!")
-            return redirect('reset_password')
+            headers = {
+                "accept": "application/json",
+                "api-key": settings.BREVO_API_KEY,
+                "content-type": "application/json"
+            }
+
+            payload = {
+                "sender": {
+                    "name": "SHOPNEST",
+                    "email": settings.BREVO_SENDER_EMAIL
+                },
+                "to": [{"email": email}],
+                "subject": "Password Reset Verification Code",
+                "textContent": f"Your SHOPNEST password reset OTP is: {otp}"
+            }
+
+            try:
+                response = requests.post(
+                    url,
+                    json=payload,
+                    headers=headers,
+                    timeout=15
+                )
+
+                if response.status_code == 201:
+                    request.session['reset_user_id'] = user.id
+                    request.session['reset_otp'] = otp
+
+                    messages.success(
+                        request,
+                        "OTP sent to your email address!"
+                    )
+                    return redirect('reset_password')
+
+                print("Brevo Error:", response.status_code, response.text)
+                messages.error(request, "Unable to send OTP. Please try again.")
+
+            except requests.RequestException as e:
+                print("Brevo Connection Error:", str(e))
+                messages.error(request, "Email service temporarily unavailable.")
+
+            return redirect('forgot_password')
+
         else:
             messages.error(request, "No account found with this email!")
             return redirect('forgot_password')
 
     return render(request, 'client/forgot_password.html')
-
 
 # 5. RESET PASSWORD VIEW
 def reset_password_view(request):
