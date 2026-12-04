@@ -1,61 +1,92 @@
 {% extends 'client/base.html' %}
 {% load static %}
 
-{% block title %}Manage Addresses{% endblock %}
+{% block title %}My Addresses | SHOPNEST{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold mb-0"><i class="fa-solid fa-address-book text-primary me-2"></i>My Addresses</h2>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAddressModal">
-            <i class="fa-solid fa-plus me-1"></i> Add New Address
-        </button>
-    </div>
+<div class="profile-page-wrapper py-5">
+    <div class="container">
 
-    <div class="row g-3">
-        {% for addr in addresses %}
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0 shadow-sm h-100 p-3 position-relative">
-                    {% if addr.is_default %}
-                        <span class="badge bg-primary position-absolute top-0 end-0 m-3">Default</span>
-                    {% endif %}
-                    <h6 class="fw-bold text-dark">{{ addr.full_name }}</h6>
-                    <p class="text-muted small mb-1">{{ addr.address_line }}</p>
-                    <p class="text-muted small mb-1">{{ addr.city }}, {{ addr.state }} - {{ addr.pincode }}</p>
-                    <p class="text-muted small mb-3"><i class="fa-solid fa-phone me-1"></i>{{ addr.phone }}</p>
+        <!-- BREADCRUMB -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb bg-transparent p-0 mb-0 small">
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none text-muted"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'profile' %}" class="text-decoration-none text-muted">Profile</a></li>
+                <li class="breadcrumb-item active fw-semibold text-dark" aria-current="page">My Addresses</li>
+            </ol>
+        </nav>
 
-                    <div class="mt-auto d-flex gap-2">
-                        <a href="{% url 'edit_address' addr.id %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-                        <form action="{% url 'delete_address' addr.id %}" method="POST" class="d-inline">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete address?')">Delete</button>
-                        </form>
-                        {% if not addr.is_default %}
-                            <form action="{% url 'set_default_address' addr.id %}" method="POST" class="d-inline">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-sm btn-light border">Set Default</button>
-                            </form>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="info-label text-uppercase fw-bold" style="color: var(--color-bronze, #B18B62);">ADDRESS BOOK</span>
+                <h2 class="fw-bold mb-0" style="font-family: var(--font-heading, 'Playfair Display', serif); color: var(--color-forest, #263B35);">My Addresses</h2>
+            </div>
+            <button class="btn btn-forest-primary px-3 py-2" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+                <i class="fa-solid fa-plus me-1"></i> Add New Address
+            </button>
+        </div>
+
+        <div class="row g-4">
+            {% for addr in addresses %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card address-card-item h-100 p-4 position-relative shadow-sm border-0">
+                        {% if addr.is_default %}
+                            <span class="badge badge-default-addr position-absolute top-0 end-0 m-3">Default</span>
                         {% endif %}
+                        <h5 class="fw-bold text-dark mb-2">{{ addr.full_name }}</h5>
+                        <p class="text-muted small mb-1">{{ addr.address_line }}</p>
+                        <p class="text-muted small mb-1">{{ addr.city }}, {{ addr.state }} - {{ addr.pincode }}</p>
+                        {% if addr.landmark %}
+                            <p class="text-muted small mb-1"><span class="fw-semibold">Landmark:</span> {{ addr.landmark }}</p>
+                        {% endif %}
+                        <p class="text-muted small mb-4"><i class="fa-solid fa-phone me-1" style="color: var(--color-bronze, #B18B62);"></i>{{ addr.phone }}</p>
+
+                        <div class="mt-auto d-flex flex-wrap gap-2 pt-3 border-top" style="border-color: #E6E1D7 !important;">
+                            <a href="{% url 'edit_address' addr.id %}" class="btn btn-sm btn-outline-secondary rounded-3">Edit</a>
+                            <form action="{% url 'delete_address' addr.id %}" method="POST" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-3" onclick="return confirm('Delete this address?')">Delete</button>
+                            </form>
+                            {% if not addr.is_default %}
+                                <form action="{% url 'set_default_address' addr.id %}" method="POST" class="d-inline ms-auto">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-light border rounded-3">Set Default</button>
+                                </form>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
-            </div>
-        {% empty %}
-            <p class="text-muted">No addresses saved yet.</p>
-        {% endfor %}
+            {% empty %}
+                <div class="col-12 text-center py-5">
+                    <div class="p-5 bg-white rounded-4 shadow-sm border" style="border-color: #E6E1D7 !important;">
+                        <i class="fa-solid fa-location-dot display-4 text-muted mb-3"></i>
+                        <h4 class="fw-bold">No Addresses Saved</h4>
+                        <p class="text-muted mb-4">Add your shipping addresses for a faster and smoother checkout.</p>
+                        <button class="btn btn-forest-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+                            <i class="fa-solid fa-plus me-1"></i> Add Address Now
+                        </button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
     </div>
 </div>
 
 <!-- Modal for New Address -->
-<div class="modal fade" id="addAddressModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
+<div class="modal fade" id="addAddressModal" tabindex="-1" aria-labelledby="addAddressModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
             <form action="{% url 'add_address' %}" method="POST">
                 {% csrf_token %}
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold">Add Address</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <div class="modal-header text-white" style="background-color: var(--color-forest, #263B35);">
+                    <h5 class="modal-title fw-bold" id="addAddressModalLabel" style="font-family: var(--font-heading, 'Playfair Display', serif);">Add New Address</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body row g-3">
+                <div class="modal-body p-4 row g-3">
                     <div class="col-12">{{ form.full_name }}</div>
                     <div class="col-12">{{ form.phone }}</div>
                     <div class="col-12">{{ form.address_line }}</div>
@@ -65,11 +96,12 @@
                     <div class="col-12">{{ form.landmark }}</div>
                     <div class="col-12 form-check ms-2">
                         {{ form.is_default }}
-                        <label class="form-check-label small" for="{{ form.is_default.id_for_label }}">Set as default</label>
+                        <label class="form-check-label small" for="{{ form.is_default.id_for_label }}">Set as default address</label>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary w-100">Save Address</button>
+                <div class="modal-footer p-3 border-0 bg-light">
+                    <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-forest-primary px-4 rounded-3">Save Address</button>
                 </div>
             </form>
         </div>

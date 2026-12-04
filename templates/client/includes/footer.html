@@ -1,110 +1,103 @@
-<footer class="bg-dark text-white pt-5 pb-4 border-top border-secondary border-opacity-25 mt-auto">
-    <div class="container">
-        
-        <!-- TOP ROW: BRAND & NEWSLETTER SUBSCRIPTION -->
-        <div class="row align-items-center g-4 mb-5 pb-4 border-bottom border-secondary border-opacity-25">
-            <div class="col-lg-5">
-                <a href="#" class="text-decoration-none d-inline-block mb-2">
-                    <span class="fs-3 fw-bold tracking-tight text-white">SHOP<span class="text-primary">NEST</span></span>
-                </a>
-                <p class="text-muted small mb-0 pe-lg-4">
-                    Your one-stop destination for modern lifestyle essentials, quality daily products, and effortless shopping experiences.
-                </p>
-            </div>
-            <div class="col-lg-7">
-                <form class="row g-2 justify-content-lg-end" onsubmit="event.preventDefault();">
-                    <div class="col-12 col-sm">
-                        <input type="email" class="form-control form-control-lg text-white fs-6" placeholder="Enter your email address..." required>
+{% load static %}
+<footer class="footer-shopnest mt-auto">
+    <!-- MAIN FOOTER LINKS GRID -->
+    <div class="footer-main py-5">
+        <div class="container">
+            <div class="row g-4 g-lg-5">
+
+                <!-- Column 1: Brand & About -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="{% url 'product_list' %}" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
+                        <img src="{% static 'images/shopnest-logo.png' %}" alt="SHOPNEST" class="shopy" style="height: 50px; width: auto; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="d-none align-items-center gap-2" style="color: #FFFFFF;">
+                            <span style="font-size: 1.8rem; color: #B18B62;"><i class="fa-solid fa-bag-shopping"></i></span>
+                            <div>
+                                <div style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 1.6rem; font-weight: 700; letter-spacing: 0.5px; color: #FFFFFF; line-height: 1;">SHOPNEST</div>
+                                <div style="font-size: 0.65rem; color: #B18B62; letter-spacing: 1px; text-transform: uppercase;">Shop Smart. Live Better.</div>
+                            </div>
+                        </div>
+                    </a>
+                    <p class="footer-brand-desc mb-3" style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.6; max-width: 320px;">
+                        Your one-stop destination for premium products at the best prices. Experience luxury shopping curated for modern lifestyles.
+                    </p>
+                    <div class="footer-social-icons d-flex gap-2">
+                        <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
                     </div>
-                    <div class="col-12 col-sm-auto">
-                        <button type="submit" class="btn btn-primary btn-lg px-4 fw-semibold fs-6 w-100">
-                            Subscribe <i class="fa-solid fa-paper-plane ms-1 fs-7"></i>
-                        </button>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="footer-col-title">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="{% url 'product_list' %}">Shop</a></li>
+                        <li><a href="{% url 'all_categories' %}">Categories</a></li>
+                        <li><a href="{% url 'product_list' %}?sort=newest">New Arrivals</a></li>
+                        <li><a href="{% url 'product_list' %}">Featured</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Customer Support -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="footer-col-title">Customer Support</h6>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'profile' %}">My Account</a></li>
+                        <li><a href="{% url 'my_orders' %}">Track Order</a></li>
+                        <li><a href="{% url 'wishlist_detail' %}">Wishlist</a></li>
+                        <li><a href="{% url 'cart_view' %}">Shopping Cart</a></li>
+                        <li><a href="{% url 'address_list' %}">Shipping Addresses</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Us -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-col-title">Contact Us</h6>
+                    <div class="d-flex flex-column gap-2" style="font-size: 0.88rem; color: rgba(255, 255, 255, 0.75);">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-phone" style="color: var(--color-bronze, #B18B62); width: 16px;"></i>
+                            <span>+91 98765 43210</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-regular fa-envelope" style="color: var(--color-bronze, #B18B62); width: 16px;"></i>
+                            <span>support@shopnest.com</span>
+                        </div>
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="fa-solid fa-location-dot mt-1" style="color: var(--color-bronze, #B18B62); width: 16px;"></i>
+                            <span>Shopnest Business Hub, SG Highway, Ahmedabad, Gujarat - 380054</span>
+                        </div>
                     </div>
-                </form>
+                </div>
+
             </div>
         </div>
+    </div>
 
-        <!-- MAIN FOOTER LINKS GRID -->
-        <div class="row g-4 mb-5">
-            
-            <!-- Column 1: Quick Links -->
-            <div class="col-6 col-md-3">
-                <h6 class="text-uppercase fw-bold text-white small tracking-wider mb-3">Quick Links</h6>
-                <ul class="list-unstyled footer-links mb-0 d-flex flex-column gap-2 small">
-                    <li><a href="#" class="text-muted text-decoration-none">Featured Collections</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Best Sellers</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">New Arrivals</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Special Offers</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Trending Products</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 2: Customer Service -->
-            <div class="col-6 col-md-3">
-                <h6 class="text-uppercase fw-bold text-white small tracking-wider mb-3">Customer Service</h6>
-                <ul class="list-unstyled footer-links mb-0 d-flex flex-column gap-2 small">
-                    <li><a href="#" class="text-muted text-decoration-none">Help & Support Center</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Track Order Status</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Shipping Policy</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Returns & Exchanges</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">FAQs</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 3: Company Info -->
-            <div class="col-6 col-md-3">
-                <h6 class="text-uppercase fw-bold text-white small tracking-wider mb-3">About Us</h6>
-                <ul class="list-unstyled footer-links mb-0 d-flex flex-column gap-2 small">
-                    <li><a href="#" class="text-muted text-decoration-none">About ShopNest</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Our Mission</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Careers</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
-                    <li><a href="#" class="text-muted text-decoration-none">Terms & Conditions</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 4: Contact & Socials -->
-            <div class="col-6 col-md-3">
-                <h6 class="text-uppercase fw-bold text-white small tracking-wider mb-3">Contact Us</h6>
-                <div class="d-flex flex-column gap-2 small text-muted mb-3">
-                    <p class="mb-0"><i class="fa-solid fa-headset me-2 text-primary"></i> +91 9999888822</p>
-                    <p class="mb-0"><i class="fa-regular fa-envelope me-2 text-primary"></i>support@shopnest.com</p>
-                    <p class="mb-0"><i class="fa-solid fa-location-dot me-2 text-primary"></i>Shopnest business hub ,SG highway, Ahmedabad, Gujarat</p>
+    <!-- BOTTOM BAR: COPYRIGHT & POLICIES -->
+    <div class="footer-bottom py-3" style="background-color: #1A2B26; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+        <div class="container">
+            <div class="row align-items-center g-2 small" style="color: rgba(255, 255, 255, 0.65);">
+                <div class="col-12 col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 SHOPNEST. All Rights Reserved.</p>
                 </div>
-                <div class="d-flex gap-2">
-                    <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle social-icon-btn text-white" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle social-icon-btn text-white" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle social-icon-btn text-white" aria-label="X/Twitter">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle social-icon-btn text-white" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- BOTTOM BAR: COPYRIGHT & PAYMENT METHODS -->
-        <div class="row align-items-center g-3 pt-3 border-top border-secondary border-opacity-25 small text-muted">
-            <div class="col-12 col-md-6 text-center text-md-start">
-                <p class="mb-0">&copy; 2026 ShopNest Inc. All rights reserved.</p>
-            </div>
-            <div class="col-12 col-md-6">
-                <div class="d-flex align-items-center justify-content-center justify-content-md-end gap-3 fs-5">
-                    <i class="fa-brands fa-cc-visa" title="Visa"></i>
-                    <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
-                    <i class="fa-brands fa-cc-amex" title="American Express"></i>
-                    <i class="fa-brands fa-cc-paypal" title="PayPal"></i>
-                    <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+                <div class="col-12 col-md-6 text-center text-md-end">
+                    <div class="d-inline-flex align-items-center gap-3">
+                        <a href="#" class="text-decoration-none" style="color: rgba(255, 255, 255, 0.65);">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="#" class="text-decoration-none" style="color: rgba(255, 255, 255, 0.65);">Terms & Conditions</a>
+                        <span class="d-none d-sm-inline">|</span>
+                        <div class="d-none d-sm-inline-flex align-items-center gap-2 fs-6 ms-2" style="color: rgba(255, 255, 255, 0.45);">
+                            <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                            <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+                            <i class="fa-brands fa-cc-amex" title="Amex"></i>
+                            <i class="fa-brands fa-cc-paypal" title="PayPal"></i>
+                            <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-
     </div>
 </footer>

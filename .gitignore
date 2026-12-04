@@ -7,3 +7,5 @@ staticfiles/
 .vscode/
 .idea/
 data.json
+media/
+upload_media.py

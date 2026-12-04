@@ -159,6 +159,47 @@ def get_filter_sidebar_data():
     return categories, subcategories, thirdcategories, brands
 
 
+def get_search_filter_sidebar_data(products):
+    product_ids = products.order_by().values_list('id', flat=True)
+
+    categories = Category.objects.filter(
+        products__id__in=product_ids
+    ).annotate(
+        product_count=Count(
+            'products',
+            filter=Q(products__id__in=product_ids)
+        )
+    ).filter(product_count__gt=0).distinct()
+
+    subcategories = SubCategory.objects.filter(
+        products__id__in=product_ids
+    ).annotate(
+        product_count=Count(
+            'products',
+            filter=Q(products__id__in=product_ids)
+        )
+    ).filter(product_count__gt=0).distinct()
+
+    thirdcategories = ThirdCategory.objects.filter(
+        products__id__in=product_ids
+    ).annotate(
+        product_count=Count(
+            'products',
+            filter=Q(products__id__in=product_ids)
+        )
+    ).filter(product_count__gt=0).distinct()
+
+    brands = Brand.objects.filter(
+        products__id__in=product_ids
+    ).annotate(
+        product_count=Count(
+            'products',
+            filter=Q(products__id__in=product_ids)
+        )
+    ).filter(product_count__gt=0).distinct()
+
+    return categories, subcategories, thirdcategories, brands
+
 def get_wishlist_product_ids(request):
     if not request.user.is_authenticated:
         return []
@@ -342,15 +383,13 @@ def search_products(request):
             Q(subcategory__name__icontains=query) |
             Q(thirdcategory__name__icontains=query)
         )
+        categories, subcategories, thirdcategories, brands = (
+        get_search_filter_sidebar_data(products)
+        )
 
-    products, filters = apply_product_filters(
-        products,
-        request
-    )
-
-    categories, subcategories, thirdcategories, brands = (
-        get_filter_sidebar_data()
-    )
+        products, filters = apply_product_filters(
+                 products,request
+        )
 
     paginator = Paginator(products, 12)
     page_obj = paginator.get_page(

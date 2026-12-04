@@ -1,4 +1,4 @@
-from .models import Wishlist  # Adjust model import to your existing Wishlist model
+from .models import Wishlist,Category  # Adjust model import to your existing Wishlist model
 
 def wishlist_processor(request):
     if request.user.is_authenticated:
@@ -6,3 +6,7 @@ def wishlist_processor(request):
     else:
         count = 0
     return {'wishlist_count': count}
+
+def categories_processor(request):
+    categories = Category.objects.all()
+    return {'categories': categories}

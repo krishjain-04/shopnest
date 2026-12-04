@@ -1,0 +1,113 @@
+{% load static %}
+<!-- Reusable Editorial Luxury Product Card -->
+<div class="card hn-product-card w-100 position-relative h-100 d-flex flex-column border-0 shadow-sm rounded-4 overflow-hidden">
+
+    <!-- STOCK BADGE -->
+    <div class="position-absolute top-0 end-0 m-2 z-2">
+        {% if product.stock > 0 %}
+            <span class="hn-badge-in">In Stock</span>
+        {% else %}
+            <span class="hn-badge-out">Out of Stock</span>
+        {% endif %}
+    </div>
+
+    <!-- IMAGE + WISHLIST -->
+    <div class="hn-product-img-wrap position-relative overflow-hidden">
+
+        <!-- WISHLIST BUTTON -->
+        <button type="button"
+                class="hn-wishlist-btn position-absolute top-0 start-0 m-2 z-3"
+                data-product-id="{{ product.id }}"
+                data-url="{% url 'toggle_wishlist' product.id %}"
+                onclick="toggleWishlistAjax(this)"
+                title="Toggle Wishlist"
+                aria-label="Toggle Wishlist">
+            <i class="{% if product.id in user_wishlist_product_ids %}fa-solid fa-heart text-danger{% else %}fa-regular fa-heart{% endif %}"></i>
+        </button>
+
+        <!-- PRODUCT IMAGE -->
+        <a href="{% url 'product_detail' product.slug %}" class="d-block w-100 h-100">
+            {% if product.main_image %}
+                <img src="{{ product.main_image.url }}"
+                     alt="{{ product.name }}"
+                     class="hn-product-img"
+                     loading="lazy">
+            {% else %}
+                <div class="hn-no-img d-flex align-items-center justify-content-center h-100 text-muted" style="min-height: 240px; background-color: #F9F8F6;">
+                    <i class="fa-regular fa-image fs-1"></i>
+                </div>
+            {% endif %}
+        </a>
+
+    </div>
+
+    <!-- CARD BODY -->
+    <div class="hn-product-body d-flex flex-column flex-grow-1 p-3">
+
+        <!-- BRAND -->
+        <div class="hn-product-brand text-uppercase small text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; font-weight: 600;">
+            {{ product.brand.name }}
+        </div>
+
+        <!-- PRODUCT NAME -->
+        <h6 class="hn-product-name mb-2" style="font-weight: 600; line-height: 1.35;">
+            <a href="{% url 'product_detail' product.slug %}" class="text-decoration-none text-dark line-clamp-2">
+                {{ product.name }}
+            </a>
+        </h6>
+
+        <!-- RATING -->
+        <div class="hn-product-rating d-flex align-items-center gap-1 mb-2" style="font-size: 0.82rem;">
+            <i class="fa-solid fa-star text-warning"></i>
+            <span class="hn-rating-val fw-bold text-dark">{{ product.avg_rating|default:"0.0"|floatformat:1 }}</span>
+            <span class="hn-rating-count text-muted">({{ product.review_count|default:"0" }})</span>
+        </div>
+
+        <!-- PRICE -->
+        <div class="hn-product-price mt-auto mb-3 d-flex align-items-baseline gap-2 flex-wrap">
+            {% if product.discount_price and product.discount_price < product.price %}
+                <span class="hn-price-current fw-bold fs-5" style="color: var(--color-forest, #263B35);">₹{{ product.discount_price }}</span>
+                <span class="hn-price-old text-muted text-decoration-line-through small">₹{{ product.price }}</span>
+                {% if product.discount_percentage > 0 %}
+                    <span class="hn-discount-badge badge rounded-pill px-2 py-1" style="background-color: rgba(177, 139, 98, 0.15); color: #B18B62; font-weight: 700; font-size: 0.72rem;">
+                        {{ product.discount_percentage }}% OFF
+                    </span>
+                {% endif %}
+            {% else %}
+                <span class="hn-price-current fw-bold fs-5" style="color: var(--color-forest, #263B35);">₹{{ product.price }}</span>
+            {% endif %}
+        </div>
+
+        <!-- ACTION BUTTONS: Add to Cart & Buy Now -->
+        <div class="hn-product-actions d-grid gap-2">
+            {% if product.stock > 0 %}
+                <div class="d-flex gap-2">
+                    <form action="{% url 'add_to_cart' product.id %}"
+                          method="POST"
+                          class="home-add-to-cart-form flex-grow-1">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit"
+                                class="btn hn-btn-cart home-add-to-cart-btn w-100 py-2 rounded-3 fw-bold"
+                                style="background-color: var(--color-forest, #263B35); color: #fff; font-size: 0.85rem;">
+                            <i class="fa-solid fa-cart-shopping me-1"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </form>
+                    <a href="{% url 'product_detail' product.slug %}"
+                       class="btn hn-btn-buynow py-2 px-3 rounded-3 fw-semibold text-center"
+                       style="background-color: var(--color-bronze, #B18B62); color: #fff; font-size: 0.85rem;"
+                       title="Buy Now / View">
+                        Buy Now
+                    </a>
+                </div>
+            {% else %}
+                <button class="btn btn-secondary w-100 py-2 rounded-3 fw-bold small" disabled>
+                    <i class="fa-solid fa-ban me-1"></i>Out of Stock
+                </button>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>

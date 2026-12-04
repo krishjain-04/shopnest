@@ -1,27 +1,42 @@
 {% extends "client/base.html" %}
 {% load static %}
 
+{% block title %}Login | SHOPNEST{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/auth.css' %}">
-
 {% endblock %}
 
 {% block content %}
-<div class="auth-wrapper py-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-6 col-lg-5">
-                <div class="card auth-card login-card p-4 p-sm-5 mx-auto">
-                    <div class="text-center mb-4">
-                        <h3 class="fw-bold">Welcome Back</h3>
-                        <p class="text-muted">Sign in to continue to ShopNest</p>
+<div class="auth-wrapper">
+    <div class="container d-flex justify-content-center">
+        <div class="auth-split-card d-flex flex-column flex-lg-row">
+
+            <!-- LEFT: BOTANICAL LUXURY BRAND PANEL -->
+            <div class="col-lg-5 auth-brand-panel">
+                <div class="auth-brand-inner">
+                    <div class="auth-brand-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
                     </div>
+                    <h2 class="auth-brand-title">SHOPNEST</h2>
+                    <p class="auth-brand-tagline">Shop Smart. Live Better.</p>
+                    <p class="small text-white-50 mt-3 d-none d-lg-block" style="max-width: 240px; margin: 0 auto; line-height: 1.6;">
+                        Your portal to curated elegance, timeless essentials, and modern luxury.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RIGHT: LOGIN FORM PANEL -->
+            <div class="col-lg-7 auth-form-panel d-flex flex-column justify-content-center">
+                <div>
+                    <h2 class="auth-title">Welcome Back!</h2>
+                    <p class="auth-subtitle">Login to your account to continue</p>
 
                     {% if messages %}
                         {% for message in messages %}
-                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 mb-3 small" role="alert">
                                 {{ message }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         {% endfor %}
                     {% endif %}
@@ -29,18 +44,18 @@
                     <form method="POST">
                         {% csrf_token %}
                         <div class="mb-3">
-                            <label for="username" class="form-label fw-semibold">Email or Username</label>
-                            <input type="text" name="username" class="form-control py-2" id="username" placeholder="Enter username or email" required>
+                            <label for="username" class="form-label">Email or Username</label>
+                            <input type="text" name="username" class="form-control" id="username" placeholder="Enter username or email" required autofocus>
                         </div>
 
                         <div class="mb-3">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <label for="password" class="form-label fw-semibold">Password</label>
-                                <a href="{% url 'forgot_password' %}" class="small text-primary text-decoration-none">Forgot?</a>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="password" class="form-label mb-0">Password</label>
+                                <a href="{% url 'forgot_password' %}" class="small text-decoration-none" style="color: var(--color-bronze, #B18B62); font-weight: 500;">Forgot Password?</a>
                             </div>
                             <div class="input-group">
-                                <input type="password" name="password" class="form-control py-2" id="password" placeholder="Enter password" required>
-                                <button class="btn btn-outline-secondary input-group-text-btn" type="button" onclick="togglePassword('password', 'loginToggleIcon')">
+                                <input type="password" name="password" class="form-control" id="password" placeholder="Enter password" required>
+                                <button class="btn btn-outline-secondary input-group-text-btn" type="button" onclick="togglePassword('password', 'loginToggleIcon')" aria-label="Toggle password view">
                                     <i class="fa-regular fa-eye" id="loginToggleIcon"></i>
                                 </button>
                             </div>
@@ -48,17 +63,21 @@
 
                         <div class="mb-4 form-check">
                             <input type="checkbox" name="remember_me" class="form-check-input" id="rememberMe">
-                            <label class="form-check-label text-muted" for="rememberMe">Remember me</label>
+                            <label class="form-check-label text-muted small" for="rememberMe">Remember Me</label>
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Sign In</button>
+                        <button type="submit" class="btn btn-auth-submit">Login</button>
                     </form>
 
-                    <div class="text-center mt-4">
-                        <p class="text-muted mb-0">Don't have an account? <a href="{% url 'register' %}" class="text-primary text-decoration-none fw-semibold">Register now</a></p>
+                    <div class="text-center mt-4 pt-2 border-top" style="border-color: #E6E1D7 !important;">
+                        <p class="text-muted small mb-0">
+                            Don't have an account? 
+                            <a href="{% url 'register' %}" class="fw-bold text-decoration-none" style="color: var(--color-forest, #263B35);">Register now</a>
+                        </p>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </div>

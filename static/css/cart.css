@@ -1,29 +1,47 @@
-/* Premium Ecommerce Cart Layout */
+/* ==========================================================================
+   SHOPNEST — Shopping Cart Modern Editorial Luxury Styles (cart.css)
+   Colors: Soft Ivory (#F5F3ED), Forest Green (#263B35), Muted Bronze (#B18B62)
+   ========================================================================== */
+
+.cart-page-wrapper {
+    background-color: var(--color-bg, #F5F3ED);
+    min-height: 80vh;
+}
+
+.cart-page-title {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-forest, #263B35);
+}
+
 .cart-card {
-    border: none;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    background: #ffffff;
+    background: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
 }
 
-.cart-item-row {
-    transition: background-color 0.2s ease;
+.cart-table-head th {
+    background-color: #F9F8F6;
+    color: #77766F;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 1rem 0.75rem;
 }
 
-.cart-item-row:hover {
-    background-color: #f8f9fa;
+.cart-item-row td {
+    padding: 1.25rem 0.75rem;
+    border-bottom: 1px solid #E6E1D7;
 }
 
 .cart-img-wrapper {
-    width: 90px;
-    height: 90px;
-    border-radius: 12px;
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
     overflow: hidden;
-    background-color: #f8f9fa;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #e9ecef;
+    background-color: #F9F8F6;
+    border: 1px solid #E6E1D7;
 }
 
 .cart-img-wrapper img {
@@ -32,6 +50,17 @@
     object-fit: cover;
 }
 
+.cart-product-link {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+}
+
+.cart-product-link:hover {
+    color: var(--color-forest, #263B35) !important;
+}
+
+/* Quantity controls */
 .qty-btn {
     width: 32px;
     height: 32px;
@@ -39,33 +68,89 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px !important;
+    border-radius: 6px !important;
+    border-color: #E6E1D7;
+    background-color: #F5F3ED;
+    color: #292B28;
+    transition: all 0.2s ease;
+}
+
+.qty-btn:hover {
+    background-color: var(--color-forest, #263B35);
+    border-color: var(--color-forest, #263B35);
+    color: #FFFFFF;
 }
 
 .qty-input {
-    width: 45px;
+    width: 44px;
     text-align: center;
-    font-weight: 600;
+    font-weight: 700;
     border: none;
     background: transparent;
+    color: #292B28;
 }
 
-.order-summary-card {
-    border: none;
-    border-radius: 16px;
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06);
-    background: #ffffff;
-    position: sticky;
-    top: 100px;
+.cart-item-total {
+    color: var(--color-forest, #263B35);
+    font-size: 1.05rem;
 }
 
-.empty-cart-icon {
-    width: 110px;
-    height: 110px;
-    background: rgba(13, 110, 253, 0.08);
-    color: #0d6efd;
-    border-radius: 50%;
+/* Summary Card */
+.cart-summary-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
+}
+
+.cart-summary-total {
+    color: var(--color-forest, #263B35);
+}
+
+.btn-checkout {
+    background-color: var(--color-forest, #263B35);
+    border: 2px solid var(--color-forest, #263B35);
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+.btn-checkout:hover {
+    background-color: #1A2B26;
+    border-color: #1A2B26;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(38, 59, 53, 0.25) !important;
+}
+
+.btn-continue-shopping {
+    background-color: transparent;
+    border: 2px solid #E6E1D7;
+    color: #292B28;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.btn-continue-shopping:hover {
+    border-color: var(--color-bronze, #B18B62);
+    color: var(--color-forest, #263B35);
+    background-color: #FFFFFF;
+}
+
+.empty-cart-icon-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: rgba(38, 59, 53, 0.08);
+    color: var(--color-forest, #263B35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
 }

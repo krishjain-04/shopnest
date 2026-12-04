@@ -1,321 +1,167 @@
 {% extends 'client/base.html' %}
 {% load static %}
 
-{% block title %}My Orders{% endblock %}
+{% block title %}My Orders | SHOPNEST{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+{% endblock %}
 
 {% block content %}
+<div class="py-5" style="background-color: var(--color-bg, #F5F3ED); min-height: 80vh;">
+    <div class="container">
 
-<div class="container py-4">
+        <!-- BREADCRUMB -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb bg-transparent p-0 mb-0 small">
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none text-muted"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+                <li class="breadcrumb-item active fw-semibold text-dark" aria-current="page">My Orders</li>
+            </ol>
+        </nav>
 
-    <h2 class="fw-bold mb-4">
-
-        <i class="fa-solid fa-box text-primary me-2"></i>
-        My Orders
-
-    </h2>
-
-
-    {% if messages %}
-
-        {% for message in messages %}
-
-            <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
-                 role="alert">
-
-                {{ message }}
-
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Close">
-                </button>
-
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="text-uppercase small fw-bold" style="color: var(--color-bronze, #B18B62); letter-spacing: 1px;">PURCHASE HISTORY</span>
+                <h2 class="fw-bold mb-0" style="font-family: var(--font-heading, 'Playfair Display', serif); color: var(--color-forest, #263B35);">My Orders</h2>
             </div>
-
-        {% endfor %}
-
-    {% endif %}
-
-
-    {% if orders %}
-
-        <div class="row g-3">
-
-            {% for order in orders %}
-
-                <div class="col-12">
-
-                    <div class="card border-0 shadow-sm rounded-3">
-
-                        <!-- HEADER -->
-
-                        <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center">
-
-                            <div>
-
-                                <span class="fw-bold text-dark me-3">
-                                    Order ID: {{ order.order_id }}
-                                </span>
-
-                                <span class="text-muted small">
-
-                                    <i class="fa-regular fa-calendar me-1"></i>
-
-                                    {{ order.created_at|date:"M d, Y" }}
-
-                                </span>
-
-                            </div>
-
-
-                            <div>
-
-                                {% if order.status == 'Delivered' %}
-
-                                    <span class="badge bg-success">
-
-                                        <i class="fa-solid fa-circle-check me-1"></i>
-                                        Delivered
-
-                                    </span>
-
-                                {% elif order.status == 'Cancelled' %}
-
-                                    <span class="badge bg-danger">
-
-                                        <i class="fa-solid fa-circle-xmark me-1"></i>
-                                        Cancelled
-
-                                    </span>
-
-                                {% elif order.status == 'Shipped' %}
-
-                                    <span class="badge bg-info text-dark">
-
-                                        <i class="fa-solid fa-truck me-1"></i>
-                                        Shipped
-
-                                    </span>
-
-                                {% elif order.status == 'Processing' %}
-
-                                    <span class="badge bg-primary">
-
-                                        <i class="fa-solid fa-gear me-1"></i>
-                                        Processing
-
-                                    </span>
-
-                                {% else %}
-
-                                    <span class="badge bg-warning text-dark">
-
-                                        <i class="fa-solid fa-clock me-1"></i>
-                                        {{ order.status }}
-
-                                    </span>
-
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- BODY -->
-
-                        <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center">
-
-                            <div>
-
-                                <p class="mb-1 text-muted small">
-                                    Total Amount
-                                </p>
-
-                                <h5 class="fw-bold text-primary mb-0">
-                                    ₹{{ order.total_amount }}
-                                </h5>
-
-                            </div>
-
-
-                            <div>
-
-                                <p class="mb-1 text-muted small">
-                                    Payment Status
-                                </p>
-
-                                <span class="badge bg-light text-dark border">
-
-                                    {% if order.status == 'Cancelled' %}
-                                        Cancelled
-                                    {% else %}
-                                        {{ order.payment_status }}
-                                    {% endif %}
-
-                                </span>
-
-                            </div>
-
-
-                            <div class="mt-3 mt-md-0 d-flex gap-2 flex-wrap">
-
-                                <a
-                                    href="{% url 'order_detail' order.order_id %}"
-                                    class="btn btn-outline-primary btn-sm fw-semibold"
-                                >
-
-                                    View Details
-                                    <i class="fa-solid fa-chevron-right ms-1"></i>
-
-                                </a>
-
-
-                                {% if order.status == 'Pending' or order.status == 'Processing' %}
-
-                                    <form
-                                        action="{% url 'cancel_order' order.order_id %}"
-                                        method="POST"
-                                        onsubmit="return confirmCancelOrder();"
-                                    >
-
-                                        {% csrf_token %}
-
-                                        <button
-                                            type="submit"
-                                            class="btn btn-outline-danger btn-sm fw-semibold"
-                                        >
-
-                                            <i class="fa-solid fa-xmark me-1"></i>
-                                            Cancel
-
-                                        </button>
-
-                                    </form>
-
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            {% endfor %}
-
         </div>
 
-
-        <!-- PAGINATION -->
-
-        {% if orders.has_other_pages %}
-
-            <nav class="mt-4">
-
-                <ul class="pagination justify-content-center">
-
-                    {% if orders.has_previous %}
-
-                        <li class="page-item">
-
-                            <a
-                                class="page-link"
-                                href="?page={{ orders.previous_page_number }}"
-                            >
-                                Previous
-                            </a>
-
-                        </li>
-
-                    {% endif %}
-
-
-                    {% for i in orders.paginator.page_range %}
-
-                        <li
-                            class="page-item
-                            {% if orders.number == i %}
-                                active
-                            {% endif %}"
-                        >
-
-                            <a
-                                class="page-link"
-                                href="?page={{ i }}"
-                            >
-                                {{ i }}
-                            </a>
-
-                        </li>
-
-                    {% endfor %}
-
-
-                    {% if orders.has_next %}
-
-                        <li class="page-item">
-
-                            <a
-                                class="page-link"
-                                href="?page={{ orders.next_page_number }}"
-                            >
-                                Next
-                            </a>
-
-                        </li>
-
-                    {% endif %}
-
-                </ul>
-
-            </nav>
-
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 mb-4" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
         {% endif %}
 
+        {% if orders %}
+        <div class="row g-4">
+            {% for order in orders %}
+            <div class="col-12">
+                <div class="card order-card-box border-0 shadow-sm">
+                    <!-- HEADER STRIP -->
+                    <div class="card-header order-header-strip py-3 px-4 d-flex flex-wrap justify-content-between align-items-center">
+                        <div>
+                            <span class="fw-bold text-dark me-3">Order #{{ order.order_id }}</span>
+                            <span class="text-muted small">
+                                <i class="fa-regular fa-calendar me-1"></i>{{ order.created_at|date:"M d, Y" }}
+                            </span>
+                        </div>
 
-    {% else %}
+                        <div class="mt-2 mt-sm-0">
+                            {% if order.status == 'Delivered' %}
+                                <span class="badge status-badge-delivered rounded-pill px-3 py-1">
+                                    <i class="fa-solid fa-circle-check me-1"></i>Delivered
+                                </span>
+                            {% elif order.status == 'Cancelled' %}
+                                <span class="badge status-badge-cancelled rounded-pill px-3 py-1">
+                                    <i class="fa-solid fa-circle-xmark me-1"></i>Cancelled
+                                </span>
+                            {% elif order.status == 'Shipped' %}
+                                <span class="badge status-badge-shipped rounded-pill px-3 py-1">
+                                    <i class="fa-solid fa-truck me-1"></i>Shipped
+                                </span>
+                            {% elif order.status == 'Processing' %}
+                                <span class="badge rounded-pill px-3 py-1" style="background-color: rgba(177, 139, 98, 0.15); color: #B18B62;">
+                                    <i class="fa-solid fa-gear me-1"></i>Processing
+                                </span>
+                            {% else %}
+                                <span class="badge status-badge-pending rounded-pill px-3 py-1">
+                                    <i class="fa-solid fa-clock me-1"></i>{{ order.status }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
 
-        <!-- EMPTY STATE -->
+                    <!-- BODY -->
+                    <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <span class="d-block text-muted small text-uppercase" style="letter-spacing: 0.5px;">Total Amount</span>
+                            <span class="fw-bold fs-5" style="color: var(--color-forest, #263B35);">₹{{ order.total_amount }}</span>
+                        </div>
 
-        <div class="text-center py-5">
+                        <div>
+                            <span class="d-block text-muted small text-uppercase" style="letter-spacing: 0.5px;">Payment Method</span>
+                            <span class="badge bg-light text-dark border">{{ order.payment_method|default:"Cash on Delivery" }}</span>
+                        </div>
 
-            <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+                        <div>
+                            <span class="d-block text-muted small text-uppercase" style="letter-spacing: 0.5px;">Payment Status</span>
+                            <span class="badge bg-light text-dark border">
+                                {% if order.status == 'Cancelled' %}
+                                    Cancelled
+                                {% else %}
+                                    {{ order.payment_status|default:"Pending" }}
+                                {% endif %}
+                            </span>
+                        </div>
 
-            <h5>
-                No Orders Found
-            </h5>
+                        <div class="d-flex gap-2 flex-wrap ms-md-auto">
+                            <a href="{% url 'order_detail' order.order_id %}" class="btn btn-order-action">
+                                View Details <i class="fa-solid fa-chevron-right ms-1"></i>
+                            </a>
 
-            <p class="text-muted">
-                You haven't placed any orders yet.
-            </p>
-
-            <a
-                href="/"
-                class="btn btn-primary fw-semibold mt-2"
-            >
-                Start Shopping
-            </a>
-
+                            {% if order.status == 'Pending' or order.status == 'Processing' %}
+                            <form action="{% url 'cancel_order' order.order_id %}" method="POST" onsubmit="return confirmCancelOrder();" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-3 fw-semibold">
+                                    <i class="fa-solid fa-xmark me-1"></i>Cancel Order
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
         </div>
 
-    {% endif %}
+        <!-- PAGINATION -->
+        {% if orders.has_other_pages %}
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if orders.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ orders.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
 
+                {% for i in orders.paginator.page_range %}
+                <li class="page-item {% if orders.number == i %}active{% endif %}">
+                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                </li>
+                {% endfor %}
+
+                {% if orders.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ orders.next_page_number }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <!-- EMPTY STATE -->
+        <div class="text-center py-5 bg-white rounded-4 border shadow-sm p-4">
+            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 72px; height: 72px; background-color: rgba(38, 59, 53, 0.08); color: var(--color-forest, #263B35); font-size: 2rem;">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h4 class="fw-bold mb-2" style="font-family: var(--font-heading, 'Playfair Display', serif);">No Orders Found</h4>
+            <p class="text-muted mb-4">You haven't placed any orders yet. Discover our curated collections!</p>
+            <a href="{% url 'product_list' %}" class="btn px-4 py-2 fw-semibold rounded-3 text-white" style="background-color: var(--color-forest, #263B35);">
+                Start Shopping
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
 </div>
 
-
 <script>
-
 function confirmCancelOrder() {
-
-    return confirm(
-        "Are you sure you want to cancel this order?"
-    );
-
+    return confirm("Are you sure you want to cancel this order?");
 }
-
 </script>
-
 {% endblock %}

@@ -2,72 +2,90 @@
 {% load static %}
 
 {% block extra_css %}
-
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
 {% endblock %}
 
 {% block content %}
 
 <!-- =========================================================
-     HOME SLIDER
+     1. HERO SLIDER
 ========================================================= -->
 {% if sliders %}
-<section class="home-slider-section">
-    <div id="shopNestHeroSlider"
-         class="carousel slide"
-         data-bs-ride="carousel"
-         data-bs-interval="3000">
+<section class="hn-hero-section">
+    <div id="shopNestHeroSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000"
+        data-bs-pause="false">
 
-        <!-- Indicators -->
-        <div class="carousel-indicators">
+        <!-- Elegant Dot Indicators -->
+
+        <div class="carousel-indicators hn-hero-indicators">
             {% for slider in sliders %}
-            <button type="button"
-                    data-bs-target="#shopNestHeroSlider"
-                    data-bs-slide-to="{{ forloop.counter0 }}"
-                    {% if forloop.first %}class="active" aria-current="true"{% endif %}
-                    aria-label="Slide {{ forloop.counter }}">
+
+            {% if forloop.first %}
+            <button type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide-to="{{ forloop.counter0 }}"
+                class="hn-dot active" aria-current="true" aria-label="Slide {{ forloop.counter }}">
             </button>
+            {% else %}
+            <button type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide-to="{{ forloop.counter0 }}"
+                class="hn-dot" aria-label="Slide {{ forloop.counter }}">
+            </button>
+            {% endif %}
+
             {% endfor %}
         </div>
 
+
+
+
+
         <!-- Slides -->
         <div class="carousel-inner">
-
             {% for slider in sliders %}
             <div class="carousel-item {% if forloop.first %}active{% endif %}">
 
-                <img src="{{ slider.image.url }}"
-                     class="d-block w-100 home-slider-image"
-                     alt="{{ slider.title }}">
+                <img src="{{ slider.image.url }}" class="d-block w-100 hn-hero-img" alt="{{ slider.title }}">
 
-                <!-- Dark overlay -->
-                <div class="home-slider-overlay"></div>
+                <!-- Luxury Gradient Overlay -->
+                <div class="hn-hero-overlay"></div>
 
-                <!-- Content -->
-                <div class="home-slider-content">
+                <!-- Slide Content -->
+                <div class="hn-hero-content">
                     <div class="container">
                         <div class="row">
-                            <div class="col-lg-7 col-md-8">
+                            <div class="col-lg-7 col-md-9">
 
-                                {% if slider.title %}
-                                <h1 class="home-slider-title">
-                                    {{ slider.title }}
-                                </h1>
-                                {% endif %}
+                                <div class="hn-hero-inner">
+                                    {% if slider.title %}
+                                    <h1 class="hn-hero-title">
+                                        {{ slider.title }}
+                                    </h1>
+                                    {% else %}
+                                    <h1 class="hn-hero-title">
+                                        Discover Your<br><em>Perfect Style</em>
+                                    </h1>
+                                    {% endif %}
 
-                                {% if slider.description %}
-                                <p class="home-slider-description">
-                                    {{ slider.description }}
-                                </p>
-                                {% endif %}
+                                    {% if slider.description %}
+                                    <p class="hn-hero-desc">
+                                        {{ slider.description }}
+                                    </p>
+                                    {% else %}
+                                    <p class="hn-hero-desc">
+                                        Premium Quality. Unbeatable Prices.
+                                    </p>
+                                    {% endif %}
 
-                                {% if slider.button_text and slider.button_url %}
-                                <a href="{{ slider.button_url }}"
-                                   class="btn home-slider-btn">
-                                    {{ slider.button_text }}
-                                    <i class="fa-solid fa-arrow-right ms-2"></i>
-                                </a>
-                                {% endif %}
+                                    {% if slider.button_text and slider.button_url %}
+                                    <a href="{{ slider.button_url }}" class="hn-hero-btn">
+                                        {{ slider.button_text }}
+                                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    </a>
+                                    {% else %}
+                                    <a href="{% url 'product_list' %}" class="hn-hero-btn">
+                                        Shop Now
+                                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    </a>
+                                    {% endif %}
+                                </div>
 
                             </div>
                         </div>
@@ -76,27 +94,18 @@
 
             </div>
             {% endfor %}
-
         </div>
 
-        <!-- Previous -->
-        <button class="carousel-control-prev"
-                type="button"
-                data-bs-target="#shopNestHeroSlider"
-                data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"
-                  aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
+        <!-- Custom Prev Arrow -->
+        <button class="hn-arrow hn-arrow-prev" type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide="prev"
+            aria-label="Previous slide">
+            <i class="fa-solid fa-chevron-left"></i>
         </button>
 
-        <!-- Next -->
-        <button class="carousel-control-next"
-                type="button"
-                data-bs-target="#shopNestHeroSlider"
-                data-bs-slide="next">
-            <span class="carousel-control-next-icon"
-                  aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
+        <!-- Custom Next Arrow -->
+        <button class="hn-arrow hn-arrow-next" type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide="next"
+            aria-label="Next slide">
+            <i class="fa-solid fa-chevron-right"></i>
         </button>
 
     </div>
@@ -104,98 +113,115 @@
 {% endif %}
 
 
-<!-- =====================================================
-     SHOP BY CATEGORY — PREMIUM SHOPNEST
-===================================================== -->
+<!-- =========================================================
+     2. SHOPPING BENEFITS BAR
+========================================================= -->
+<section class="hn-benefits-section py-4">
+    <div class="container">
+        <div class="row g-3 g-lg-4">
 
-<section class="home-category-section">
+            <div class="col-6 col-md-3">
+                <div class="hn-benefit-card d-flex align-items-center gap-3 p-3 rounded-4 bg-white shadow-sm border">
+                    <div class="hn-benefit-icon-circle flex-shrink-0">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div class="hn-benefit-text">
+                        <h6 class="mb-0 fw-bold">Free Shipping</h6>
+                        <small class="text-muted">On All Orders</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="hn-benefit-card d-flex align-items-center gap-3 p-3 rounded-4 bg-white shadow-sm border">
+                    <div class="hn-benefit-icon-circle flex-shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div class="hn-benefit-text">
+                        <h6 class="mb-0 fw-bold">Easy Returns</h6>
+                        <small class="text-muted">Within 7 Days</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="hn-benefit-card d-flex align-items-center gap-3 p-3 rounded-4 bg-white shadow-sm border">
+                    <div class="hn-benefit-icon-circle flex-shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="hn-benefit-text">
+                        <h6 class="mb-0 fw-bold">Secure Payment</h6>
+                        <small class="text-muted">100% Secure</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="hn-benefit-card d-flex align-items-center gap-3 p-3 rounded-4 bg-white shadow-sm border">
+                    <div class="hn-benefit-icon-circle flex-shrink-0">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div class="hn-benefit-text">
+                        <h6 class="mb-0 fw-bold">24/7 Support</h6>
+                        <small class="text-muted">Always Here</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     3. SHOP BY CATEGORY (Circular Luxury Cards)
+========================================================= -->
+<section class="hn-category-section py-5">
     <div class="container">
 
         <!-- Section Heading -->
-        <div class="category-heading">
-
-            <div class="category-heading-content">
-                <span class="category-eyebrow">
-                    <span class="category-eyebrow-line"></span>
-                    DISCOVER YOUR STYLE
-                </span>
-
-                <h2 class="category-main-title">
-                    Shop by <span>Category</span>
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <span class="hn-eyebrow text-uppercase fw-bold"
+                    style="color: var(--color-bronze, #B18B62); font-size: 0.78rem; letter-spacing: 1.5px;">COLLECTIONS</span>
+                <h2 class="hn-section-title mb-0"
+                    style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 2rem; font-weight: 700; color: #263B35;">
+                    Shop by Category
                 </h2>
-
-                <p class="category-main-subtitle">
-                    Explore our collections and find something
-                    you'll love.
-                </p>
             </div>
-
-            <a href="{% url 'all_categories' %}"
-               class="category-view-all">
-                Explore All
-                <span class="category-view-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </span>
+            <a href="{% url 'all_categories' %}" class="hn-view-all text-decoration-none fw-semibold"
+                style="color: #263B35;">
+                View All <i class="fa-solid fa-arrow-right ms-1"></i>
             </a>
-
         </div>
 
-
-        <!-- Category Cards -->
-        <div class="row g-3 g-md-4">
-
+        <!-- Circular Category Row -->
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 g-md-4 text-center">
             {% for category in categories|slice:":6" %}
-
-            <div class="col-6 col-md-4 col-lg-2">
-
+            <div class="col">
                 <a href="{% url 'category_detail' category.slug %}"
-                   class="premium-category-card text-decoration-none">
-
-                    <!-- Decorative Background -->
-                    <span class="category-card-glow"></span>
-
-                    <!-- Category Icon -->
-                    <div class="premium-category-icon">
+                    class="hn-cat-circle-card text-decoration-none d-block">
+                    <!-- Circular Icon/Avatar Wrapper -->
+                    <div class="hn-cat-circle-wrap mx-auto mb-3">
+                        {% if category.category_icon %}
                         <i class="{{ category.category_icon }}"></i>
+                        {% else %}
+                        <i class="fa-solid fa-layer-group"></i>
+                        {% endif %}
                     </div>
-
-                    <!-- Category Information -->
-                    <div class="premium-category-info">
-
-                        <h3>{{ category.name }}</h3>
-
-                        <p>
-                            {{ category.product_count }}
-                            {% if category.product_count == 1 %}
-                                Product
-                            {% else %}
-                                Products
-                            {% endif %}
-                        </p>
-
-                    </div>
-
-                    <!-- Explore Arrow -->
-                    <span class="premium-category-arrow">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </span>
-
+                    <h6 class="hn-cat-circle-name mb-1 fw-bold text-dark">{{ category.name }}</h6>
+                    <small class="text-muted">{{ category.product_count|default:category.products.count }} Items</small>
                 </a>
-
             </div>
-
             {% empty %}
-
             <div class="col-12">
-                <div class="category-empty-state">
-                    <i class="fa-solid fa-layer-group"></i>
+                <div class="hn-empty-state text-center py-4">
+                    <i class="fa-solid fa-layer-group display-4 text-muted mb-2"></i>
                     <h5>Collections Coming Soon</h5>
-                    <p>Our categories will appear here shortly.</p>
+                    <p class="text-muted">Our categories will appear here shortly.</p>
                 </div>
             </div>
-
             {% endfor %}
-
         </div>
 
     </div>
@@ -203,1269 +229,354 @@
 
 
 <!-- =========================================================
-     FEATURED PRODUCTS
+     4. FEATURED PRODUCTS
 ========================================================= -->
+<section class="hn-products-section py-5" style="background-color: rgba(230, 225, 215, 0.25);">
+    <div class="container">
 
-<section class="home-products-section py-5">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <span class="hn-eyebrow text-uppercase fw-bold"
+                    style="color: var(--color-bronze, #B18B62); font-size: 0.78rem; letter-spacing: 1.5px;">HANDPICKED
+                    FOR YOU</span>
+                <h2 class="hn-section-title mb-0"
+                    style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 2rem; font-weight: 700; color: #263B35;">
+                    Featured Products
+                </h2>
+            </div>
+            <a href="{% url 'product_list' %}" class="hn-view-all text-decoration-none fw-semibold"
+                style="color: #263B35;">
+                View All <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        {% if featured_products %}
+        <div class="row g-3 g-md-4">
+            {% for product in featured_products %}
+            <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch">
+                {% include "client/includes/home_product_card.html" %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="hn-empty-state text-center py-5 bg-white rounded-4 shadow-sm">
+            <i class="fa-solid fa-box-open display-4 text-muted mb-2"></i>
+            <h5>No Featured Products</h5>
+            <p class="text-muted">Featured products will appear here soon.</p>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
 
 
-<div class="container">
+<!-- =========================================================
+     5. NEW ARRIVALS
+========================================================= -->
+<section class="hn-products-section py-5">
+    <div class="container">
 
-    <div class="section-heading-row">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <span class="hn-eyebrow text-uppercase fw-bold"
+                    style="color: var(--color-bronze, #B18B62); font-size: 0.78rem; letter-spacing: 1.5px;">JUST
+                    ARRIVED</span>
+                <h2 class="hn-section-title mb-0"
+                    style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 2rem; font-weight: 700; color: #263B35;">
+                    New Arrivals
+                </h2>
+            </div>
+            <a href="{% url 'product_list' %}?sort=newest" class="hn-view-all text-decoration-none fw-semibold"
+                style="color: #263B35;">
+                View All <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
 
-        <div>
-            <span class="section-eyebrow">
-                HANDPICKED FOR YOU
-            </span>
+        {% if new_arrivals %}
+        <div class="row g-3 g-md-4">
+            {% for product in new_arrivals %}
+            <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch">
+                {% include "client/includes/home_product_card.html" %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
 
-            <h2 class="section-title">
-                Featured Products
+    </div>
+</section>
+
+
+<!-- =========================================================
+     6. BEST SELLERS
+========================================================= -->
+{% if best_sellers %}
+<section class="hn-products-section py-5" style="background-color: rgba(230, 225, 215, 0.25);">
+    <div class="container">
+
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <span class="hn-eyebrow text-uppercase fw-bold"
+                    style="color: var(--color-bronze, #B18B62); font-size: 0.78rem; letter-spacing: 1.5px;">CUSTOMER
+                    FAVOURITES</span>
+                <h2 class="hn-section-title mb-0"
+                    style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 2rem; font-weight: 700; color: #263B35;">
+                    Best Sellers
+                </h2>
+            </div>
+            <a href="{% url 'product_list' %}" class="hn-view-all text-decoration-none fw-semibold"
+                style="color: #263B35;">
+                Shop All <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-3 g-md-4">
+            {% for product in best_sellers %}
+            <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch">
+                {% include "client/includes/home_product_card.html" %}
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+
+<!-- =========================================================
+     7. WHY CHOOSE SHOPNEST
+========================================================= -->
+<section class="hn-why-section py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="hn-eyebrow text-uppercase fw-bold"
+                style="color: var(--color-bronze, #B18B62); font-size: 0.78rem; letter-spacing: 1.5px;">OUR
+                PROMISE</span>
+            <h2 class="hn-section-title mt-2 mb-2"
+                style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 2.2rem; font-weight: 700; color: #263B35;">
+                Why Choose SHOPNEST
             </h2>
-
-            <p class="section-subtitle">
-                Our specially selected products you shouldn't miss.
+            <p class="text-muted mx-auto" style="max-width: 540px;">
+                We go beyond just selling products — we build trust, deliver curated quality, and create an experience
+                worth coming back for.
             </p>
         </div>
 
-        <a href="{% url 'product_list' %}"
-           class="section-view-all">
-            View All
-            <i class="fa-solid fa-arrow-right ms-1"></i>
-        </a>
-
-    </div>
-
-
-    {% if featured_products %}
-
-    <div class="row g-3 g-md-4">
-
-        {% for product in featured_products %}
-
-        <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch">
-
-            <!-- =================================================
-                 PRODUCT CARD
-            ================================================== -->
-            <div class="card home-product-card w-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative h-100 d-flex flex-column">
-
-
-                <!-- STOCK BADGE -->
-                <div class="position-absolute top-0 end-0 m-2 m-md-3 z-2">
-
-                    {% if product.stock > 0 %}
-
-                    <span class="badge badge-stock-in rounded-pill px-2 py-1 fw-medium">
-                        In Stock
-                    </span>
-
-                    {% else %}
-
-                    <span class="badge badge-stock-out rounded-pill px-2 py-1 fw-medium">
-                        Out of Stock
-                    </span>
-
-                    {% endif %}
-
-                </div>
-
-
-                <!-- IMAGE + WISHLIST -->
-                <div class="home-product-img-wrapper position-relative overflow-hidden">
-
-
-                    <!-- WISHLIST -->
-                    <button type="button"
-                            class="btn btn-light btn-sm rounded-circle position-absolute top-0 start-0 m-2 m-md-3 z-3 shadow-sm btn-wishlist border"
-                            data-product-id="{{ product.id }}"
-                            data-url="{% url 'toggle_wishlist' product.id %}"
-                            onclick="toggleWishlistAjax(this)"
-                            title="Toggle Wishlist"
-                            aria-label="Toggle Wishlist">
-
-                        <i class="{% if product.id in user_wishlist_product_ids %}fa-solid fa-heart text-danger{% else %}fa-regular fa-heart{% endif %}">
-                        </i>
-
-                    </button>
-
-
-                    <!-- PRODUCT IMAGE -->
-                    <a href="{% url 'product_detail' product.slug %}"
-                       class="d-block w-100 h-100">
-
-                        {% if product.main_image %}
-
-                        <img src="{{ product.main_image.url }}"
-                             alt="{{ product.name }}"
-                             class="home-product-img"
-                             loading="lazy">
-
-                        {% else %}
-
-                        <div class="d-flex align-items-center justify-content-center h-100 text-muted">
-
-                            <i class="fa-regular fa-image fs-2"></i>
-
-                        </div>
-
-                        {% endif %}
-
-                    </a>
-
-                </div>
-
-
-                <!-- CARD BODY -->
-                <div class="card-body p-3 p-md-4 d-flex flex-column justify-content-between">
-
-                    <div>
-
-                        <!-- BRAND -->
-                        <div class="text-uppercase text-muted fw-semibold home-product-brand mb-1">
-                            {{ product.brand.name }}
-                        </div>
-
-
-                        <!-- PRODUCT NAME -->
-                        <h6 class="fw-bold mb-2 home-product-name">
-
-                            <a href="{% url 'product_detail' product.slug %}"
-                               class="text-dark text-decoration-none line-clamp-2">
-
-                                {{ product.name }}
-
-                            </a>
-
-                        </h6>
-
-
-                        <!-- RATING -->
-                        <div class="d-flex align-items-center gap-1 mb-2 home-product-rating">
-
-                            <i class="fa-solid fa-star text-warning"></i>
-
-                            <span class="fw-bold text-dark ms-1">
-                                {{ product.avg_rating|default:"0.0"|floatformat:1 }}
-                            </span>
-
-                            <span class="text-muted">
-                                ({{ product.review_count|default:"0" }})
-                            </span>
-
-                        </div>
-
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
+                    <div class="hn-why-icon-circle mx-auto mb-3">
+                        <i class="fa-solid fa-medal"></i>
                     </div>
-
-
-                    <!-- PRICE + ACTIONS -->
-                    <div class="mt-2 pt-2 border-top">
-
-
-                        <!-- PRICE -->
-                        <div class="d-flex align-items-baseline gap-2 mb-3">
-
-                            {% if product.discount_price and product.discount_price < product.price %}
-
-                            <span class="fw-bold text-dark fs-5">
-                                ₹{{ product.discount_price }}
-                            </span>
-
-                            <span class="text-muted text-decoration-line-through home-old-price">
-                                ₹{{ product.price }}
-                            </span>
-
-                            {% if product.discount_percentage > 0 %}
-
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill home-discount-badge fw-bold ms-auto">
-                                {{ product.discount_percentage }}% OFF
-                            </span>
-
-                            {% endif %}
-
-                            {% else %}
-
-                            <span class="fw-bold text-dark fs-5">
-                                ₹{{ product.price }}
-                            </span>
-
-                            {% endif %}
-
-                        </div>
-
-
-                        <!-- ACTION BUTTONS -->
-                        <div class="d-grid gap-2">
-
-                            {% if product.stock > 0 %}
-
-                            <form action="{% url 'add_to_cart' product.id %}"
-                                  method="POST"
-                                  class="w-100 home-add-to-cart-form">
-
-                                {% csrf_token %}
-
-                                <input type="hidden"
-                                       name="quantity"
-                                       value="1">
-
-                                <button type="submit"
-                                        class="btn btn-primary btn-sm w-100 py-2 rounded-3 fw-bold home-add-to-cart-btn">
-
-                                    <i class="fa-solid fa-cart-shopping me-1"></i>
-
-                                    <span>
-                                        Add to Cart
-                                    </span>
-
-                                </button>
-
-                            </form>
-
-                            {% else %}
-
-                            <button class="btn btn-secondary btn-sm py-2 rounded-3 fw-bold w-100"
-                                    disabled>
-
-                                <i class="fa-solid fa-ban me-1"></i>
-                                Out of Stock
-
-                            </button>
-
-                            {% endif %}
-
-
-                            <!-- VIEW DETAILS -->
-                            <a href="{% url 'product_detail' product.slug %}"
-                               class="btn btn-outline-secondary btn-sm py-2 rounded-3 fw-semibold text-center">
-
-                                <i class="fa-regular fa-eye me-1"></i>
-                                View Details
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
+                    <h5 class="fw-bold mb-2">Premium Quality</h5>
+                    <p class="text-muted small mb-0">Every product is hand-verified to meet our high quality standards
+                        before listing.</p>
                 </div>
-
             </div>
 
+            <div class="col-md-6 col-lg-3">
+                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
+                    <div class="hn-why-icon-circle mx-auto mb-3">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Best Price Guarantee</h5>
+                    <p class="text-muted small mb-0">We match the best market prices so you always get the most value
+                        for your money.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
+                    <div class="hn-why-icon-circle mx-auto mb-3">
+                        <i class="fa-solid fa-thumbs-up"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Trusted by Thousands</h5>
+                    <p class="text-muted small mb-0">Thousands of happy customers shop with us daily — your satisfaction
+                        is our priority.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
+                    <div class="hn-why-icon-circle mx-auto mb-3">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Eco-Conscious</h5>
+                    <p class="text-muted small mb-0">We use sustainable packaging and partner with eco-responsible
+                        brands and suppliers.</p>
+                </div>
+            </div>
         </div>
 
-        {% endfor %}
-
     </div>
-
-    {% else %}
-
-    <div class="empty-products-state">
-        <i class="fa-solid fa-box-open"></i>
-        <h5>No Featured Products</h5>
-        <p>Featured products will appear here.</p>
-    </div>
-
-    {% endif %}
-
-</div>
-
-
 </section>
 
+
 <!-- =========================================================
-     NEW ARRIVALS
+     8. JOIN OUR NEWSLETTER BANNER (Editorial Reference Design)
 ========================================================= -->
-
-<section class="home-new-arrivals-section py-5">
-
-<div class="container">
-
-    <div class="section-heading-row">
-
-        <div>
-            <span class="section-eyebrow">
-                JUST ARRIVED
-            </span>
-
-            <h2 class="section-title">
-                New Arrivals
-            </h2>
-
-            <p class="section-subtitle">
-                Fresh products added recently to our store.
-            </p>
-        </div>
-
-        <a href="{% url 'product_list' %}?sort=newest"
-           class="section-view-all">
-            View All
-            <i class="fa-solid fa-arrow-right ms-1"></i>
-        </a>
-
-    </div>
-
-
-    {% if new_arrivals %}
-
-    <div class="row g-3 g-md-4">
-
-        {% for product in new_arrivals %}
-
-        <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch">
-
-            <div class="card home-product-card w-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative h-100 d-flex flex-column">
-
-
-                <!-- STOCK -->
-                <div class="position-absolute top-0 end-0 m-2 m-md-3 z-2">
-
-                    {% if product.stock > 0 %}
-
-                    <span class="badge badge-stock-in rounded-pill px-2 py-1 fw-medium">
-                        In Stock
-                    </span>
-
-                    {% else %}
-
-                    <span class="badge badge-stock-out rounded-pill px-2 py-1 fw-medium">
-                        Out of Stock
-                    </span>
-
-                    {% endif %}
-
-                </div>
-
-
-                <!-- IMAGE -->
-                <div class="home-product-img-wrapper position-relative overflow-hidden">
-
-                    <button type="button"
-                            class="btn btn-light btn-sm rounded-circle position-absolute top-0 start-0 m-2 m-md-3 z-3 shadow-sm btn-wishlist border"
-                            data-product-id="{{ product.id }}"
-                            data-url="{% url 'toggle_wishlist' product.id %}"
-                            onclick="toggleWishlistAjax(this)"
-                            title="Toggle Wishlist">
-
-                        <i class="{% if product.id in user_wishlist_product_ids %}fa-solid fa-heart text-danger{% else %}fa-regular fa-heart{% endif %}">
-                        </i>
-
-                    </button>
-
-                    <a href="{% url 'product_detail' product.slug %}"
-                       class="d-block w-100 h-100">
-
-                        {% if product.main_image %}
-
-                        <img src="{{ product.main_image.url }}"
-                             alt="{{ product.name }}"
-                             class="home-product-img"
-                             loading="lazy">
-
-                        {% else %}
-
-                        <div class="d-flex align-items-center justify-content-center h-100 text-muted">
-                            <i class="fa-regular fa-image fs-2"></i>
-                        </div>
-
-                        {% endif %}
-
-                    </a>
-
-                </div>
-
-
-                <!-- BODY -->
-                <div class="card-body p-3 p-md-4 d-flex flex-column justify-content-between">
-
+<section class="hn-newsletter-banner-section py-4 mb-2">
+    <div class="container">
+        <div class="hn-newsletter-box p-4 p-md-5 rounded-4 position-relative overflow-hidden"
+            style="background-color: var(--color-forest, #263B35); color: #FFFFFF;">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6 d-flex align-items-center gap-4">
+                    <div class="hn-newsletter-gift-icon flex-shrink-0 d-none d-sm-flex align-items-center justify-content-center rounded-circle"
+                        style="width: 64px; height: 64px; background: rgba(177, 139, 98, 0.2); color: #B18B62; font-size: 1.8rem;">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
                     <div>
-
-                        <div class="text-uppercase text-muted fw-semibold home-product-brand mb-1">
-                            {{ product.brand.name }}
-                        </div>
-
-                        <h6 class="fw-bold mb-2 home-product-name">
-
-                            <a href="{% url 'product_detail' product.slug %}"
-                               class="text-dark text-decoration-none line-clamp-2">
-
-                                {{ product.name }}
-
-                            </a>
-
-                        </h6>
-
-                        <div class="d-flex align-items-center gap-1 mb-2 home-product-rating">
-
-                            <i class="fa-solid fa-star text-warning"></i>
-
-                            <span class="fw-bold text-dark ms-1">
-                                {{ product.avg_rating|default:"0.0"|floatformat:1 }}
-                            </span>
-
-                            <span class="text-muted">
-                                ({{ product.review_count|default:"0" }})
-                            </span>
-
-                        </div>
-
+                        <h3 class="mb-1 fw-bold"
+                            style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 1.85rem;">
+                            Join Our Newsletter</h3>
+                        <p class="mb-0 text-white-50">Get exclusive offers, style guides, and latest updates.</p>
                     </div>
-
-
-                    <div class="mt-2 pt-2 border-top">
-
-                        <div class="d-flex align-items-baseline gap-2 mb-3">
-
-                            {% if product.discount_price and product.discount_price < product.price %}
-
-                            <span class="fw-bold text-dark fs-5">
-                                ₹{{ product.discount_price }}
-                            </span>
-
-                            <span class="text-muted text-decoration-line-through home-old-price">
-                                ₹{{ product.price }}
-                            </span>
-
-                            {% if product.discount_percentage > 0 %}
-
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill home-discount-badge fw-bold ms-auto">
-                                {{ product.discount_percentage }}% OFF
-                            </span>
-
-                            {% endif %}
-
-                            {% else %}
-
-                            <span class="fw-bold text-dark fs-5">
-                                ₹{{ product.price }}
-                            </span>
-
-                            {% endif %}
-
-                        </div>
-
-
-                        <div class="d-grid gap-2">
-
-                            {% if product.stock > 0 %}
-
-                            <form action="{% url 'add_to_cart' product.id %}"
-                                  method="POST"
-                                  class="w-100 home-add-to-cart-form">
-
-                                {% csrf_token %}
-
-                                <input type="hidden"
-                                       name="quantity"
-                                       value="1">
-
-                                <button type="submit"
-                                        class="btn btn-primary btn-sm w-100 py-2 rounded-3 fw-bold home-add-to-cart-btn">
-
-                                    <i class="fa-solid fa-cart-shopping me-1"></i>
-
-                                    <span>Add to Cart</span>
-
-                                </button>
-
-                            </form>
-
-                            {% else %}
-
-                            <button class="btn btn-secondary btn-sm py-2 rounded-3 fw-bold w-100"
-                                    disabled>
-
-                                <i class="fa-solid fa-ban me-1"></i>
-                                Out of Stock
-
+                </div>
+                <div class="col-lg-6">
+                    <form class="hn-newsletter-form"
+                        onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+                        <div class="input-group">
+                            <input type="email" class="form-control py-3 px-4 rounded-pill-start border-0"
+                                placeholder="Enter your email address" required
+                                style="background: rgba(255, 255, 255, 0.95); font-size: 0.92rem; border-top-left-radius: 999px; border-bottom-left-radius: 999px;">
+                            <button class="btn px-4 fw-semibold border-0" type="submit"
+                                style="background-color: var(--color-bronze, #B18B62); color: #FFFFFF; border-top-right-radius: 999px; border-bottom-right-radius: 999px; font-size: 0.92rem;">
+                                Subscribe
                             </button>
-
-                            {% endif %}
-
-                            <a href="{% url 'product_detail' product.slug %}"
-                               class="btn btn-outline-secondary btn-sm py-2 rounded-3 fw-semibold">
-
-                                <i class="fa-regular fa-eye me-1"></i>
-                                View Details
-
-                            </a>
-
                         </div>
-
-                    </div>
-
+                    </form>
                 </div>
-
             </div>
-
         </div>
-
-        {% endfor %}
-
     </div>
-
-    {% endif %}
-
-</div>
-
-
-</section>
-
-<!-- =========================================================
-     BEST SELLERS
-========================================================= -->
-
-<section class="home-best-sellers-section py-5">
-
-<div class="container">
-
-    <div class="section-heading-row">
-
-        <div>
-            <span class="section-eyebrow">
-                CUSTOMER FAVOURITES
-            </span>
-
-            <h2 class="section-title">
-                Best Sellers
-            </h2>
-
-            <p class="section-subtitle">
-                Products loved and purchased by our customers.
-            </p>
-        </div>
-
-        <a href="{% url 'product_list' %}"
-           class="section-view-all">
-            Shop All
-            <i class="fa-solid fa-arrow-right ms-1"></i>
-        </a>
-
-    </div>
-
-
-    {% if best_sellers %}
-
-    <div class="row g-3 g-md-4">
-
-        {% for product in best_sellers %}
-
-        <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch">
-
-            <div class="card home-product-card w-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative h-100 d-flex flex-column">
-
-                <div class="position-absolute top-0 start-0 m-2 m-md-3 z-2">
-
-                    <span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-bold">
-                        <i class="fa-solid fa-fire me-1"></i>
-                        Bestseller
-                    </span>
-
-                </div>
-
-
-                <div class="position-absolute top-0 end-0 m-2 m-md-3 z-2">
-
-                    {% if product.stock > 0 %}
-
-                    <span class="badge badge-stock-in rounded-pill px-2 py-1 fw-medium">
-                        In Stock
-                    </span>
-
-                    {% else %}
-
-                    <span class="badge badge-stock-out rounded-pill px-2 py-1 fw-medium">
-                        Out of Stock
-                    </span>
-
-                    {% endif %}
-
-                </div>
-
-
-                <div class="home-product-img-wrapper position-relative overflow-hidden">
-
-                    <button type="button"
-                            class="btn btn-light btn-sm rounded-circle position-absolute top-0 start-0 m-2 m-md-3 z-3 shadow-sm btn-wishlist border"
-                            data-product-id="{{ product.id }}"
-                            data-url="{% url 'toggle_wishlist' product.id %}"
-                            onclick="toggleWishlistAjax(this)"
-                            title="Toggle Wishlist">
-
-                        <i class="{% if product.id in user_wishlist_product_ids %}fa-solid fa-heart text-danger{% else %}fa-regular fa-heart{% endif %}">
-                        </i>
-
-                    </button>
-
-
-                    <a href="{% url 'product_detail' product.slug %}"
-                       class="d-block w-100 h-100">
-
-                        {% if product.main_image %}
-
-                        <img src="{{ product.main_image.url }}"
-                             alt="{{ product.name }}"
-                             class="home-product-img"
-                             loading="lazy">
-
-                        {% else %}
-
-                        <div class="d-flex align-items-center justify-content-center h-100 text-muted">
-                            <i class="fa-regular fa-image fs-2"></i>
-                        </div>
-
-                        {% endif %}
-
-                    </a>
-
-                </div>
-
-
-                <div class="card-body p-3 p-md-4 d-flex flex-column justify-content-between">
-
-                    <div>
-
-                        <div class="text-uppercase text-muted fw-semibold home-product-brand mb-1">
-                            {{ product.brand.name }}
-                        </div>
-
-                        <h6 class="fw-bold mb-2 home-product-name">
-
-                            <a href="{% url 'product_detail' product.slug %}"
-                               class="text-dark text-decoration-none line-clamp-2">
-
-                                {{ product.name }}
-
-                            </a>
-
-                        </h6>
-
-                        <div class="d-flex align-items-center gap-1 mb-2 home-product-rating">
-
-                            <i class="fa-solid fa-star text-warning"></i>
-
-                            <span class="fw-bold text-dark ms-1">
-                                {{ product.avg_rating|default:"0.0"|floatformat:1 }}
-                            </span>
-
-                            <span class="text-muted">
-                                ({{ product.review_count|default:"0" }})
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="mt-2 pt-2 border-top">
-
-                        <div class="d-flex align-items-baseline gap-2 mb-3">
-
-                            {% if product.discount_price and product.discount_price < product.price %}
-
-                            <span class="fw-bold text-dark fs-5">
-                                ₹{{ product.discount_price }}
-                            </span>
-
-                            <span class="text-muted text-decoration-line-through home-old-price">
-                                ₹{{ product.price }}
-                            </span>
-
-                            {% if product.discount_percentage > 0 %}
-
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill home-discount-badge fw-bold ms-auto">
-                                {{ product.discount_percentage }}% OFF
-                            </span>
-
-                            {% endif %}
-
-                            {% else %}
-
-                            <span class="fw-bold text-dark fs-5">
-                                ₹{{ product.price }}
-                            </span>
-
-                            {% endif %}
-
-                        </div>
-
-
-                        <div class="d-grid gap-2">
-
-                            {% if product.stock > 0 %}
-
-                            <form action="{% url 'add_to_cart' product.id %}"
-                                  method="POST"
-                                  class="w-100 home-add-to-cart-form">
-
-                                {% csrf_token %}
-
-                                <input type="hidden"
-                                       name="quantity"
-                                       value="1">
-
-                                <button type="submit"
-                                        class="btn btn-primary btn-sm w-100 py-2 rounded-3 fw-bold home-add-to-cart-btn">
-
-                                    <i class="fa-solid fa-cart-shopping me-1"></i>
-
-                                    <span>Add to Cart</span>
-
-                                </button>
-
-                            </form>
-
-                            {% else %}
-
-                            <button class="btn btn-secondary btn-sm py-2 rounded-3 fw-bold w-100"
-                                    disabled>
-
-                                <i class="fa-solid fa-ban me-1"></i>
-                                Out of Stock
-
-                            </button>
-
-                            {% endif %}
-
-
-                            <a href="{% url 'product_detail' product.slug %}"
-                               class="btn btn-outline-secondary btn-sm py-2 rounded-3 fw-semibold">
-
-                                <i class="fa-regular fa-eye me-1"></i>
-                                View Details
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        {% endfor %}
-
-    </div>
-
-    {% else %}
-
-    <div class="empty-products-state">
-
-        <i class="fa-solid fa-chart-line"></i>
-
-        <h5>Best Sellers Coming Soon</h5>
-
-        <p>
-            Once customers start purchasing products,
-            your best sellers will appear here.
-        </p>
-
-    </div>
-
-    {% endif %}
-
-</div>
-
-
-</section>
-
-<!-- =========================================================
-     STATIC FEATURES
-========================================================= -->
-
-<section class="home-features-section py-5">
-
-<div class="container">
-   <div class="features-heading">
-
-    <h2 class="features-title">
-        Everything You Need,
-        <span>All in One Place.</span>
-    </h2>
-
-    <p class="features-subtitle">
-        Fast delivery, secure payments, easy returns and reliable support —
-        designed to make every SHOPNEST experience simple and stress-free.
-    </p>
-
-</div>
-
-    <div class="row g-3 g-md-4">
-
-        <div class="col-6 col-lg-3">
-
-            <div class="home-feature-card">
-
-                <div class="feature-icon">
-                    <i class="fa-solid fa-truck-fast"></i>
-                </div>
-
-                <div>
-                    <h6>Fast Delivery</h6>
-                    <p>Quick delivery to your doorstep.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="col-6 col-lg-3">
-
-            <div class="home-feature-card">
-
-                <div class="feature-icon">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-
-                <div>
-                    <h6>Secure Payments</h6>
-                    <p>Safe and secure checkout.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="col-6 col-lg-3">
-
-            <div class="home-feature-card">
-
-                <div class="feature-icon">
-                    <i class="fa-solid fa-rotate-left"></i>
-                </div>
-
-                <div>
-                    <h6>Easy Returns</h6>
-                    <p>Simple and hassle-free returns.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="col-6 col-lg-3">
-
-            <div class="home-feature-card">
-
-                <div class="feature-icon">
-                    <i class="fa-solid fa-headset"></i>
-                </div>
-
-                <div>
-                    <h6>Customer Support</h6>
-                    <p>We're here whenever you need us.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-
 </section>
 
 {% endblock %}
 
 {% block extra_js %}
-
 <script>
-
-/* =========================================================
-   CSRF COOKIE
-========================================================= */
-
-function getCookie(name) {
-
-    let cookieValue = null;
-
-    if (document.cookie && document.cookie !== '') {
-
-        const cookies = document.cookie.split(';');
-
-        for (let i = 0; i < cookies.length; i++) {
-
-            const cookie = cookies[i].trim();
-
-            if (
-                cookie.substring(0, name.length + 1) ===
-                (name + '=')
-            ) {
-
-                cookieValue = decodeURIComponent(
-                    cookie.substring(name.length + 1)
-                );
-
-                break;
+    /* CSRF helper */
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
             }
         }
+        return cookieValue;
     }
 
-    return cookieValue;
-}
+    /* Wishlist Ajax Toggle */
+    function toggleWishlistAjax(button) {
+        const url = button.getAttribute('data-url');
+        const icon = button.querySelector('i');
+        if (!url) { return; }
+        button.disabled = true;
 
-
-/* =========================================================
-   WISHLIST AJAX
-========================================================= */
-
-function toggleWishlistAjax(button) {
-
-    const url = button.getAttribute('data-url');
-    const icon = button.querySelector('i');
-
-    if (!url) {
-        return;
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'X-Requested-With': 'XMLHttpRequest',
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(function (response) {
+                if (response.status === 401 || response.redirected) {
+                    window.location.href = "{% url 'login' %}";
+                    return null;
+                }
+                if (!response.ok) { throw new Error('Wishlist request failed.'); }
+                return response.json();
+            })
+            .then(function (data) {
+                if (!data) { return; }
+                if (data.added) {
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid', 'text-danger');
+                } else {
+                    icon.classList.remove('fa-solid', 'text-danger');
+                    icon.classList.add('fa-regular');
+                }
+                if (data.wishlist_count !== undefined) {
+                    document.querySelectorAll('#navbar-wishlist-count, #mobile-wishlist-count').forEach(function (badge) {
+                        badge.textContent = data.wishlist_count;
+                        badge.style.display = data.wishlist_count > 0 ? '' : 'none';
+                    });
+                }
+            })
+            .catch(function (error) { console.error('Wishlist error:', error); })
+            .finally(function () { button.disabled = false; });
     }
 
-    button.disabled = true;
+    /* Add to Cart Ajax */
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.home-add-to-cart-form').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const button = form.querySelector('.home-add-to-cart-btn');
+                if (!button || button.disabled) { return; }
 
-    fetch(url, {
+                const buttonText = button.querySelector('span');
+                const icon = button.querySelector('i');
+                const originalText = buttonText ? buttonText.textContent : 'Add to Cart';
+                const originalIcon = icon ? icon.className : 'fa-solid fa-cart-shopping me-1';
 
-        method: 'POST',
+                button.disabled = true;
+                if (buttonText) { buttonText.textContent = 'Adding...'; }
 
-        headers: {
+                const formData = new FormData(form);
 
-            'X-CSRFToken': getCookie('csrftoken'),
-
-            'X-Requested-With': 'XMLHttpRequest',
-
-            'Content-Type': 'application/json'
-
-        }
-
-    })
-
-    .then(function(response) {
-
-        if (
-            response.status === 401 ||
-            response.redirected
-        ) {
-
-            window.location.href =
-                "{% url 'login' %}";
-
-            return null;
-        }
-
-        if (!response.ok) {
-            throw new Error('Wishlist request failed.');
-        }
-
-        return response.json();
-
-    })
-
-    .then(function(data) {
-
-        if (!data) {
-            return;
-        }
-
-        if (data.added) {
-
-            icon.classList.remove('fa-regular');
-
-            icon.classList.add(
-                'fa-solid',
-                'text-danger'
-            );
-
-        } else {
-
-            icon.classList.remove(
-                'fa-solid',
-                'text-danger'
-            );
-
-            icon.classList.add('fa-regular');
-
-        }
-
-    if (data.wishlist_count !== undefined) {
-
-    document.querySelectorAll(
-        '#navbar-wishlist-count, #mobile-wishlist-count'
-    ).forEach(function (badge) {
-
-        badge.textContent = data.wishlist_count;
-
-        if (data.wishlist_count > 0) {
-            badge.style.display = '';
-        } else {
-            badge.style.display = 'none';
-        }
-
-    });
-
-}
-
-    })
-
-    .catch(function(error) {
-
-        console.error(
-            'Wishlist error:',
-            error
-        );
-
-    })
-
-    .finally(function() {
-
-        button.disabled = false;
-
-    });
-
-}
-
-
-/* =========================================================
-   AJAX ADD TO CART
-========================================================= */
-
-document.addEventListener(
-    'DOMContentLoaded',
-    function() {
-
-        document
-            .querySelectorAll('.home-add-to-cart-form')
-            .forEach(function(form) {
-
-                form.addEventListener(
-                    'submit',
-                    function(e) {
-
-                        e.preventDefault();
-
-                        const button =
-                            form.querySelector(
-                                '.home-add-to-cart-btn'
-                            );
-
-                        if (
-                            !button ||
-                            button.disabled
-                        ) {
-                            return;
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                    .then(function (response) {
+                        if (response.status === 401 || response.redirected) {
+                            window.location.href = "{% url 'login' %}";
+                            return null;
                         }
-
-
-                        const buttonText =
-                            button.querySelector('span');
-
-                        const icon =
-                            button.querySelector('i');
-
-
-                        const originalText =
-                            buttonText
-                                ? buttonText.textContent
-                                : 'Add to Cart';
-
-
-                        const originalIcon =
-                            icon
-                                ? icon.className
-                                : 'fa-solid fa-cart-shopping me-1';
-
-
-                        button.disabled = true;
-
-
-                        if (buttonText) {
-                            buttonText.textContent =
-                                'Adding...';
+                        if (!response.ok) { throw new Error('Add to cart request failed.'); }
+                        return response.json();
+                    })
+                    .then(function (data) {
+                        if (!data) { return; }
+                        if (data.success) {
+                            if (data.cart_count !== undefined) {
+                                document.querySelectorAll('#navbar-cart-count, #mobile-cart-count').forEach(function (badge) {
+                                    badge.textContent = data.cart_count;
+                                    badge.style.display = data.cart_count > 0 ? '' : 'none';
+                                });
+                            }
+                            if (buttonText) { buttonText.textContent = 'Added ✓'; }
+                            if (icon) { icon.className = 'fa-solid fa-check me-1'; }
+                            setTimeout(function () {
+                                if (buttonText) { buttonText.textContent = originalText; }
+                                if (icon) { icon.className = originalIcon; }
+                                button.disabled = false;
+                            }, 1200);
+                        } else {
+                            if (buttonText) { buttonText.textContent = data.message || originalText; }
+                            button.disabled = false;
                         }
-
-
-                        const formData =
-                            new FormData(form);
-
-
-                        fetch(
-                            form.action,
-                            {
-                                method: 'POST',
-
-                                body: formData,
-
-                                headers: {
-                                    'X-Requested-With':
-                                        'XMLHttpRequest'
-                                }
-                            }
-                        )
-
-                        .then(function(response) {
-
-                            if (
-                                response.status === 401 ||
-                                response.redirected
-                            ) {
-
-                                window.location.href =
-                                    "{% url 'login' %}";
-
-                                return null;
-                            }
-
-
-                            if (!response.ok) {
-
-                                throw new Error(
-                                    'Add to cart request failed.'
-                                );
-
-                            }
-
-
-                            return response.json();
-
-                        })
-
-                        .then(function(data) {
-
-                            if (!data) {
-                                return;
-                            }
-
-
-                            if (data.success) {
-
-                                
-                                if (data.cart_count !== undefined) {
-
-                                document.querySelectorAll(
-        '#navbar-cart-count, #mobile-cart-count'
-    ).forEach(function (badge) {
-
-        badge.textContent = data.cart_count;
-
-        if (data.cart_count > 0) {
-            badge.style.display = '';
-        } else {
-            badge.style.display = 'none';
-        }
-
-    });
-
-}
-
-
-                                if (buttonText) {
-
-                                    buttonText.textContent =
-                                        'Added';
-
-                                }
-
-
-                                if (icon) {
-
-                                    icon.className =
-                                        'fa-solid fa-check me-1';
-
-                                }
-
-
-                                setTimeout(
-                                    function() {
-
-                                        if (buttonText) {
-
-                                            buttonText.textContent =
-                                                originalText;
-
-                                        }
-
-                                        if (icon) {
-
-                                            icon.className =
-                                                originalIcon;
-
-                                        }
-
-                                        button.disabled =
-                                            false;
-
-                                    },
-                                    1200
-                                );
-
-                            } else {
-
-                                if (buttonText) {
-
-                                    buttonText.textContent =
-                                        data.message ||
-                                        originalText;
-
-                                }
-
-                                button.disabled =
-                                    false;
-
-                            }
-
-                        })
-
-                        .catch(function(error) {
-
-                            console.error(
-                                'Add to cart error:',
-                                error
-                            );
-
-                            if (buttonText) {
-
-                                buttonText.textContent =
-                                    'Try Again';
-
-                            }
-
-
-                            setTimeout(
-                                function() {
-
-                                    if (buttonText) {
-
-                                        buttonText.textContent =
-                                            originalText;
-
-                                    }
-
-                                    if (icon) {
-
-                                        icon.className =
-                                            originalIcon;
-
-                                    }
-
-                                    button.disabled =
-                                        false;
-
-                                },
-                                1500
-                            );
-
-                        });
-
-                    }
-                );
-
+                    })
+                    .catch(function (error) {
+                        console.error('Add to cart error:', error);
+                        if (buttonText) { buttonText.textContent = 'Try Again'; }
+                        setTimeout(function () {
+                            if (buttonText) { buttonText.textContent = originalText; }
+                            if (icon) { icon.className = originalIcon; }
+                            button.disabled = false;
+                        }, 1500);
+                    });
             });
-
+        });
     });
-
 </script>
-
 {% endblock %}

@@ -1,5 +1,6 @@
 /* ==========================================================================
-   PRODUCT LISTING PAGE STYLES
+   SHOPNEST — Modern Editorial Luxury Product Listing (product_list.css)
+   Colors: Soft Ivory (#F5F3ED), Forest Green (#263B35), Muted Bronze (#B18B62)
    ========================================================================== */
 
 /* Utility Classes */
@@ -7,7 +8,6 @@
 .fs-8 { font-size: 0.75rem !important; }
 .cursor-pointer { cursor: pointer; }
 
-/* Line Clamp with Fallback */
 .line-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -19,10 +19,22 @@
     line-height: 1.3em;
 }
 
-/* Hero Banner Styling */
+/* Page Wrapper */
+.product-listing-wrapper {
+    background-color: var(--color-bg, #F5F3ED);
+    min-height: 80vh;
+}
+
+/* Editorial Hero Banner */
 .product-listing-hero {
-    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 60%, #032830 100%);
-    box-shadow: 0 10px 30px rgba(13, 110, 253, 0.15);
+    background: linear-gradient(135deg, #263B35 0%, #1A2B26 100%);
+    box-shadow: 0 10px 30px rgba(38, 59, 53, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.product-listing-hero h1 {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    letter-spacing: -0.5px;
 }
 
 /* Sidebar & Sticky Filters */
@@ -31,9 +43,10 @@
     top: 90px;
     max-height: calc(100vh - 110px);
     overflow-y: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
 }
 
-/* Custom Scrollbar for Long Filters */
 .filter-scrollable {
     max-height: 180px;
     overflow-y: auto;
@@ -46,32 +59,45 @@
 
 .filter-scrollable::-webkit-scrollbar-thumb,
 .sticky-filter-sidebar::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #D5CEBF;
     border-radius: 10px;
 }
 
 .filter-scrollable::-webkit-scrollbar-track,
 .sticky-filter-sidebar::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #F5F3ED;
+}
+
+/* Filter Checkboxes & Radios */
+.form-check-input:checked {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(38, 59, 53, 0.15) !important;
+    border-color: var(--color-forest, #263B35) !important;
 }
 
 /* Product Card Interactions */
 .product-card {
-    transition: transform 0.25s cubic-bezier(0.165, 0.84, 0.44, 1), 
-                box-shadow 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
-    background-color: #ffffff;
+    transition: transform 0.25s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
+    border-radius: 14px;
 }
 
 .product-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 12px 28px rgba(38, 59, 53, 0.1) !important;
 }
 
-/* Product Image Aspect Ratio & Zoom Effect */
 .product-img-wrapper {
     width: 100%;
-    padding-top: 100%; /* 1:1 Aspect Ratio Square */
-    background-color: #f8f9fa;
+    padding-top: 100%;
+    position: relative;
+    background-color: #F9F8F6;
+    overflow: hidden;
 }
 
 .product-img {
@@ -90,30 +116,121 @@
 
 /* Stock Badges */
 .badge-stock-in {
-    background-color: rgba(25, 135, 84, 0.9);
-    color: #ffffff;
-    backdrop-filter: blur(4px);
+    background-color: rgba(40, 167, 69, 0.12);
+    color: #1e7e34;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
 }
 
 .badge-stock-out {
-    background-color: rgba(220, 53, 69, 0.9);
-    color: #ffffff;
-    backdrop-filter: blur(4px);
+    background-color: rgba(108, 117, 125, 0.15);
+    color: #6c757d;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
 }
 
-/* Custom Form Controls */
-.form-check-input:checked {
-    background-color: #0d6efd;
-    border-color: #0d6efd;
+/* Wishlist Button on Card */
+.btn-wishlist {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D7;
+    color: #77766F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
 }
 
-.search-box-wrapper .form-control:focus {
+.btn-wishlist:hover {
+    color: #DC3545;
+    transform: scale(1.1);
+}
+
+/* Search Bar on Listing */
+.search-box-wrapper .input-group {
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
+    border-radius: 999px;
+}
+
+.search-box-wrapper .form-control {
+    background: transparent;
+    border: none;
     box-shadow: none;
+    color: #292B28;
+}
+
+.search-box-wrapper .btn-primary {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+    border-radius: 999px;
+}
+
+.search-box-wrapper .btn-primary:hover {
+    background-color: #1A2B26 !important;
+}
+
+/* Card Buttons */
+.product-card .btn-primary {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.product-card .btn-primary:hover {
+    background-color: #1A2B26 !important;
+    border-color: #1A2B26 !important;
+}
+
+.product-card .btn-outline-secondary {
+    border-color: #E6E1D7;
+    color: #77766F;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.product-card .btn-outline-secondary:hover {
+    background-color: #F5F3ED;
+    border-color: #B18B62;
+    color: #263B35;
+}
+
+/* Pagination */
+.pagination .page-item .page-link {
+    color: #263B35;
+    border-color: #E6E1D7;
+    background-color: #FFFFFF;
+    margin: 0 3px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--color-forest, #263B35);
+    border-color: var(--color-forest, #263B35);
+    color: #FFFFFF;
+}
+
+.pagination .page-item .page-link:hover {
+    background-color: #F5F3ED;
+    border-color: #B18B62;
+    color: #B18B62;
 }
 
 /* Mobile Offcanvas Customization */
 @media (max-width: 991.98px) {
     .offcanvas-start {
         width: 320px !important;
+        background-color: #F5F3ED;
     }
 }

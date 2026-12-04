@@ -1,92 +1,113 @@
-/* ==========================================
-   SHOPNEST - WISHLIST STYLESHEET
-   ========================================== */
+/* ==========================================================================
+   SHOPNEST — Wishlist Modern Editorial Luxury Styles (wishlist.css)
+   Colors: Soft Ivory (#F5F3ED), Forest Green (#263B35), Muted Bronze (#B18B62)
+   ========================================================================== */
 
-/* ------------------------------------------
-   1. Card Layout & Uniform Equal Height
-   ------------------------------------------ */
+.bg-slate-50 {
+    background-color: var(--color-bg, #F5F3ED) !important;
+}
+
 .product-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  display: flex;
-  flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #E6E1D7 !important;
+    background-color: #FFFFFF;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(38, 59, 53, 0.1) !important;
 }
 
-/* ------------------------------------------
-   2. Image Container & Whitespace Fix
-   ------------------------------------------ */
 .product-img-wrapper {
-  display: block !important; /* Overrides inline flex gaps */
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1; /* Forces a uniform square container for all images */
-  background-color: #f8f9fa; /* Matches bg-light */
-  margin: 0;
-  padding: 0 !important; /* Removes p-2 to eliminate inner gaps */
-  line-height: 0; /* Eliminates inline font-baseline whitespace */
+    display: block !important;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #F9F8F6;
+    margin: 0;
+    padding: 0 !important;
+    line-height: 0;
 }
 
 .product-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Crops image cleanly to fill the square without distortion */
-  display: block; /* Removes image bottom baseline space */
-  transition: transform 0.3s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
 }
 
 .product-card:hover .product-img {
-  transform: scale(1.04);
+    transform: scale(1.04);
 }
 
-/* ------------------------------------------
-   3. Card Content & Title Clamping
-   ------------------------------------------ */
 .product-title-clamp {
-  display: -webkit-box;
-  -webkit-line-clamp: 2; /* Limits title to 2 lines */
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-height: 2.6em; /* Keeps height consistent even for 1-line titles */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 2.6em;
 }
 
-/* ------------------------------------------
-   4. Badges & Controls
-   ------------------------------------------ */
 .remove-wishlist-btn {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D7;
+    color: #77766F;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
 }
 
 .remove-wishlist-btn:hover {
-  background-color: #dc3545 !important;
-  color: #ffffff !important;
+    background-color: #DC3545 !important;
+    border-color: #DC3545 !important;
+    color: #FFFFFF !important;
 }
 
 .remove-wishlist-btn:hover i {
-  color: #ffffff !important;
+    color: #FFFFFF !important;
 }
 
-/* Custom font sizes used in template */
-.fs-7 {
-  font-size: 0.875rem;
+/* Button overrides */
+.product-card .btn-outline-primary {
+    border-color: var(--color-forest, #263B35) !important;
+    color: var(--color-forest, #263B35) !important;
 }
 
-.fs-8 {
-  font-size: 0.75rem;
+.product-card .btn-outline-primary:hover {
+    background-color: var(--color-forest, #263B35) !important;
+    color: #FFFFFF !important;
 }
 
-/* ------------------------------------------
-   5. Utility Helpers
-   ------------------------------------------ */
-.min-vh-75 {
-  min-height: 75vh;
+.btn-primary {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
 }
+
+.btn-primary:hover {
+    background-color: #1A2B26 !important;
+    border-color: #1A2B26 !important;
+}
+
+.fs-7 { font-size: 0.875rem; }
+.fs-8 { font-size: 0.75rem; }
+.min-vh-75 { min-height: 75vh; }
+
+
+.btn-primary:hover {
+    background-color: #1A2B26 !important;
+    border-color: #1A2B26 !important;
+}
+
+.fs-7 { font-size: 0.875rem; }
+.fs-8 { font-size: 0.75rem; }
+.min-vh-75 { min-height: 75vh; }

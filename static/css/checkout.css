@@ -1,48 +1,167 @@
 /* ==========================================================================
-   CHECKOUT PAGE STYLES
+   SHOPNEST — Checkout Modern Editorial Luxury Styles (checkout.css)
+   Colors: Soft Ivory (#F5F3ED), Forest Green (#263B35), Muted Bronze (#B18B62)
    ========================================================================== */
 
-/* Payment Selection Option Highlight */
-.payment-option {
+.checkout-page-wrapper {
+    background-color: var(--color-bg, #F5F3ED);
+    min-height: 85vh;
+}
+
+.checkout-title {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-forest, #263B35);
+}
+
+/* Step Indicator */
+.checkout-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #77766F;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.step-item.active {
+    color: var(--color-forest, #263B35);
+}
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #E6E1D7;
+    color: #292B28;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.step-item.active .step-number {
+    background-color: var(--color-forest, #263B35);
+    color: #FFFFFF;
+}
+
+.step-divider {
+    width: 40px;
+    height: 1px;
+    background-color: #E6E1D7;
+}
+
+/* Card Selection */
+.address-card {
+    border: 1.5px solid #E6E1D7 !important;
+    background-color: #FFFFFF;
+    transition: all 0.25s ease;
     cursor: pointer;
-    transition: border-color var(--transition-speed, 0.3s) ease, background-color var(--transition-speed, 0.3s) ease;
+    border-radius: 12px;
 }
 
-.payment-option:hover {
-    background-color: var(--bs-light);
+.address-card:hover {
+    border-color: var(--color-bronze, #B18B62) !important;
+    box-shadow: 0 4px 15px rgba(38, 59, 53, 0.08);
 }
 
-.form-check-input:checked ~ .form-check-label {
-    color: var(--bs-dark);
+.address-card.selected {
+    border-color: var(--color-forest, #263B35) !important;
+    background-color: rgba(38, 59, 53, 0.03);
 }
 
-.payment-option:has(.form-check-input:checked) {
-    border-color: var(--primary-color, #0d6efd) !important;
-    background-color: rgba(13, 110, 253, 0.03);
+/* Payment Option */
+.payment-option-card {
+    border: 1.5px solid #E6E1D7 !important;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    cursor: pointer;
 }
 
-/* Sticky Summary Card on Desktop */
-@media (min-width: 992px) {
-    .sticky-summary {
-        position: sticky;
-        top: 90px;
-    }
+.payment-option-card:hover {
+    border-color: var(--color-bronze, #B18B62) !important;
 }
 
-/* Scrollable Product List for Large Summaries */
-.max-height-products {
-    max-height: 280px;
+.payment-option-card.active,
+.payment-option-card:has(.form-check-input:checked) {
+    border-color: var(--color-forest, #263B35) !important;
+    background-color: rgba(38, 59, 53, 0.03);
 }
 
-/* Form Controls Custom Focus */
-.form-control:focus,
-.form-select:focus {
-    box-shadow: none;
-    border-color: var(--primary-color, #0d6efd);
+.form-check-input:checked {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
 }
 
-/* Utility Spacing */
-.py-2\.5 {
-    padding-top: 0.625rem;
-    padding-bottom: 0.625rem;
+/* Summary Card */
+.checkout-summary-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(38, 59, 53, 0.08);
+}
+
+.checkout-summary-card .cart-items-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+
+.checkout-summary-card .cart-items-wrapper::-webkit-scrollbar-thumb {
+    background: #D5CEBF;
+    border-radius: 10px;
+}
+
+.btn-place-order {
+    background-color: var(--color-forest, #263B35) !important;
+    border: 2px solid var(--color-forest, #263B35) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-place-order:hover {
+    background-color: #1A2B26 !important;
+    border-color: #1A2B26 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(38, 59, 53, 0.25) !important;
+}
+
+
+.checkout-summary-card .cart-items-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+
+.checkout-summary-card .cart-items-wrapper::-webkit-scrollbar-thumb {
+    background: #D5CEBF;
+    border-radius: 10px;
+}
+
+.btn-place-order {
+    background-color: var(--color-forest, #263B35) !important;
+    border: 2px solid var(--color-forest, #263B35) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-place-order:hover {
+    background-color: #1A2B26 !important;
+    border-color: #1A2B26 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(38, 59, 53, 0.25) !important;
 }

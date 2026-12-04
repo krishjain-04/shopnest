@@ -1,39 +1,140 @@
+/* ==========================================================================
+   SHOPNEST — Customer Profile & Account Styles (profile.css)
+   Colors: Soft Ivory (#F5F3ED), Forest Green (#263B35), Muted Bronze (#B18B62)
+   ========================================================================== */
+
+.profile-page-wrapper {
+    background-color: var(--color-bg, #F5F3ED);
+    min-height: 80vh;
+}
+
+.profile-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(38, 59, 53, 0.08);
+}
+
+.profile-header-banner {
+    background: linear-gradient(135deg, #263B35 0%, #1A2B26 100%);
+    padding: 2.5rem 1rem 1.5rem;
+    color: #FFFFFF;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.profile-header-banner h4 {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
 .profile-avatar-wrapper {
     width: 120px;
     height: 120px;
-    margin: 0 auto;
+    margin: -60px auto 1rem;
     position: relative;
+    z-index: 2;
 }
 
 .profile-avatar {
-    width: 100%;
-    height: 100%;
+    width: 120px;
+    height: 120px;
     object-fit: cover;
     border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 4px solid #FFFFFF !important;
+    box-shadow: 0 6px 20px rgba(38, 59, 53, 0.15);
+    background-color: #F5F3ED;
 }
 
 .info-label {
-    font-size: 0.85rem;
-    color: #6c757d;
+    font-size: 0.75rem;
+    color: #77766F;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
+    font-weight: 600;
 }
 
+.profile-info-box {
+    background-color: #F9F8F6;
+    border: 1px solid #E6E1D7;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+}
 
+.profile-info-val {
+    color: #292B28;
+    font-weight: 600;
+}
 
-/* edit_profile */
-
+/* Edit profile image preview */
 .image-preview-container {
     width: 100px;
     height: 100px;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid #e9ecef;
+    border: 3px solid #E6E1D7;
+    background-color: #F9F8F6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .image-preview-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* Action Buttons */
+.btn-forest-primary {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-forest-primary:hover {
+    background-color: #1A2B26 !important;
+    border-color: #1A2B26 !important;
+    transform: translateY(-1px);
+}
+
+.btn-bronze-outline {
+    background-color: transparent !important;
+    border: 2px solid var(--color-bronze, #B18B62) !important;
+    color: var(--color-bronze, #B18B62) !important;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-bronze-outline:hover {
+    background-color: var(--color-bronze, #B18B62) !important;
+    color: #FFFFFF !important;
+}
+
+/* Address Cards */
+.address-card-item {
+    background: #FFFFFF;
+    border: 1px solid #E6E1D7 !important;
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.address-card-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(38, 59, 53, 0.08) !important;
+}
+
+.badge-default-addr {
+    background-color: var(--color-bronze, #B18B62);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
 }

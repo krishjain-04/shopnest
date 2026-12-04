@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    SEARCH RESULTS PAGE STYLES
    ========================================================================== */
@@ -42,11 +41,9 @@
    ========================================================================== */
 
 .search-header-card {
-    background: linear-gradient(
-        180deg,
-        #ffffff 0%,
-        #f8fafc 100%
-    );
+    background: linear-gradient(180deg,
+            #ffffff 0%,
+            #f8fafc 100%);
 }
 
 .search-input-box {
@@ -150,7 +147,7 @@
     overflow: hidden;
 }
 
-.product-img-wrapper > a {
+.product-img-wrapper>a {
     position: absolute;
     inset: 0;
     display: block;
@@ -225,16 +222,76 @@
 
 
 /* ==========================================================================
-   FORM CONTROLS
+   FORM CONTROLS & LUXURY OVERRIDES
    ========================================================================== */
 
-.form-check-input:checked {
-    background-color: #0d6efd;
-    border-color: #0d6efd;
+.search-results-wrapper {
+    background-color: var(--color-bg, #F5F3ED);
 }
 
-.search-input-box .form-control:focus {
-    box-shadow: none;
+.search-header-card {
+    background-color: #FFFFFF !important;
+    border-color: #E6E1D7 !important;
+}
+
+.search-header-card .badge.bg-primary-subtle {
+    background-color: rgba(38, 59, 53, 0.08) !important;
+    color: var(--color-forest, #263B35) !important;
+    border-color: rgba(38, 59, 53, 0.15) !important;
+}
+
+.search-header-card .text-primary {
+    color: var(--color-forest, #263B35) !important;
+}
+
+.search-input-box .btn-primary {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+}
+
+.search-input-box .btn-primary:hover {
+    background-color: #1A2B26 !important;
+}
+
+.form-check-input:checked {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+}
+
+.product-card {
+    border-color: #E6E1D7 !important;
+}
+
+.product-card .btn-primary {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+}
+
+.product-card .btn-primary:hover {
+    background-color: #1A2B26 !important;
+}
+
+.product-card .btn-outline-secondary:hover {
+    background-color: #F5F3ED !important;
+    border-color: #B18B62 !important;
+    color: #263B35 !important;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--color-forest, #263B35) !important;
+    border-color: var(--color-forest, #263B35) !important;
+    color: #FFFFFF !important;
+}
+
+.pagination .page-item .page-link {
+    color: #263B35;
+    border-color: #E6E1D7;
+}
+
+.pagination .page-item .page-link:hover {
+    background-color: #F5F3ED;
+    border-color: #B18B62;
+    color: #B18B62;
 }
 
 
@@ -284,4 +341,3 @@
     width: 80px;
     height: 80px;
 }
-

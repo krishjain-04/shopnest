@@ -1,38 +1,473 @@
 /* ==========================================================================
-   GLOBAL & ROOT DESIGN SYSTEM
+   SHOPNEST DESIGN SYSTEM — base.css
+   Premium UI Redesign | CSS Custom Properties & Shared Styles
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   -------------------------------------------------------------------------- */
 :root {
-    --primary-color: #0d6efd;
-    --primary-hover: #0b5ed7;
-    --dark-color: #212529;
-    --light-bg: #f8f9fa;
-    --border-color: #e9ecef;
-    --transition-speed: 0.25s;
-    --font-family: 'Poppins', sans-serif;
+    /* Brand Colors */
+    --color-bg:            #F5F3ED;   /* Soft Ivory — page background */
+    --color-white:         #FFFFFF;   /* White — cards, navbar bg */
+    --color-forest:        #263B35;   /* Forest Green — navbar, footer, primary CTA */
+    --color-bronze:        #B18B62;   /* Muted Bronze — accents, hover, secondary */
+    --color-charcoal:      #292B28;   /* Charcoal — primary text */
+    --color-border:        #E6E1D7;   /* Soft Beige — borders, dividers */
+    --color-muted:         #77766F;   /* Muted — secondary text, placeholders */
+
+    /* Derived / Interaction Colors */
+    --color-forest-light:  #344F46;   /* Lighter Forest for hover states */
+    --color-forest-dark:   #1A2B26;   /* Darker Forest for active states */
+    --color-bronze-light:  #C9A47A;   /* Lighter Bronze for hover */
+    --color-ivory-dark:    #EAE7DF;   /* Slightly darker ivory for subtle contrast */
+
+    /* Typography */
+    --font-primary:   'Poppins', sans-serif;
+    --font-heading:   'Playfair Display', serif;
+
+    /* Spacing & Layout */
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   12px;
+    --radius-xl:   20px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-xs:  0 1px 3px rgba(38, 59, 53, 0.08);
+    --shadow-sm:  0 2px 8px rgba(38, 59, 53, 0.10);
+    --shadow-md:  0 4px 16px rgba(38, 59, 53, 0.13);
+    --shadow-lg:  0 8px 32px rgba(38, 59, 53, 0.16);
+
+    /* Transitions */
+    --transition: 0.3s ease;
+    --transition-fast: 0.15s ease;
+
+    /* Z-index layers */
+    --z-navbar:   1050;
+    --z-dropdown: 1060;
+    --z-modal:    1070;
+    --z-toast:    1080;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--font-family);
-    color: var(--dark-color);
-    background-color: #fff;
+    font-family: var(--font-primary);
+    color: var(--color-charcoal);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+    font-family: var(--font-heading);
+}
+
+a {
+    color: var(--color-forest);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--color-bronze);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 .main-wrapper {
     min-height: 80vh;
 }
 
-/* Utilities */
-.max-w-md {
-    max-width: 450px;
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHY UTILITIES
+   -------------------------------------------------------------------------- */
+.tracking-tight   { letter-spacing: -0.025em; }
+.tracking-normal  { letter-spacing: 0; }
+.tracking-wide    { letter-spacing: 0.05em; }
+.tracking-wider   { letter-spacing: 0.08em; }
+.tracking-widest  { letter-spacing: 0.15em; }
+
+.text-forest  { color: var(--color-forest)  !important; }
+.text-bronze  { color: var(--color-bronze)  !important; }
+.text-muted-custom { color: var(--color-muted) !important; }
+
+.font-heading { font-family: var(--font-heading) !important; }
+.font-body    { font-family: var(--font-primary) !important; }
+
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT UTILITIES
+   -------------------------------------------------------------------------- */
+.max-w-xs  { max-width: 320px; }
+.max-w-sm  { max-width: 384px; }
+.max-w-md  { max-width: 448px; }
+.max-w-lg  { max-width: 512px; }
+.max-w-xl  { max-width: 576px; }
+
+
+/* --------------------------------------------------------------------------
+   5. BUTTON SYSTEM
+   -------------------------------------------------------------------------- */
+
+/* Primary — Forest Green */
+.btn-primary-custom,
+.btn.btn-forest {
+    background-color: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-white);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition-fast);
 }
 
-/* ==========================================================================
-   NAVBAR COMPONENT STYLES
-   ========================================================================== */
+.btn-primary-custom:hover,
+.btn.btn-forest:hover {
+    background-color: var(--color-forest-light);
+    border-color: var(--color-forest-light);
+    color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
 
+.btn-primary-custom:active,
+.btn.btn-forest:active {
+    background-color: var(--color-forest-dark);
+    border-color: var(--color-forest-dark);
+    transform: translateY(0);
+}
+
+/* Secondary — Muted Bronze */
+.btn-secondary-custom,
+.btn.btn-bronze {
+    background-color: var(--color-bronze);
+    border-color: var(--color-bronze);
+    color: var(--color-white);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition-fast);
+}
+
+.btn-secondary-custom:hover,
+.btn.btn-bronze:hover {
+    background-color: var(--color-bronze-light);
+    border-color: var(--color-bronze-light);
+    color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
+
+/* Outline Forest */
+.btn.btn-outline-forest {
+    background-color: transparent;
+    border: 2px solid var(--color-forest);
+    color: var(--color-forest);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition), color var(--transition), transform var(--transition-fast);
+}
+
+.btn.btn-outline-forest:hover {
+    background-color: var(--color-forest);
+    color: var(--color-white);
+    transform: translateY(-1px);
+}
+
+/* Outline Bronze */
+.btn.btn-outline-bronze {
+    background-color: transparent;
+    border: 2px solid var(--color-bronze);
+    color: var(--color-bronze);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition), color var(--transition), transform var(--transition-fast);
+}
+
+.btn.btn-outline-bronze:hover {
+    background-color: var(--color-bronze);
+    color: var(--color-white);
+    transform: translateY(-1px);
+}
+
+/* Icon Button */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-decoration: none;
+    color: var(--color-charcoal);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.btn-icon:hover {
+    background-color: var(--color-ivory-dark);
+    color: var(--color-forest) !important;
+}
+
+.btn-icon .badge {
+    font-size: 0.65rem;
+    padding: 0.25em 0.45em;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. BADGE SYSTEM
+   -------------------------------------------------------------------------- */
+.badge-forest {
+    background-color: var(--color-forest);
+    color: var(--color-white);
+}
+
+.badge-bronze {
+    background-color: var(--color-bronze);
+    color: var(--color-white);
+}
+
+.badge-ivory {
+    background-color: var(--color-bg);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-border);
+}
+
+/* Cart & Wishlist count badges */
+.nav-count-badge {
+    font-size: 0.6rem;
+    min-width: 18px;
+    height: 18px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background-color: var(--color-bronze);
+    color: var(--color-white);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. CARD SYSTEM
+   -------------------------------------------------------------------------- */
+.card-shopnest {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.card-shopnest:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. FORM CONTROLS
+   -------------------------------------------------------------------------- */
+.form-control-shopnest {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-charcoal);
+    font-family: var(--font-primary);
+    padding: 0.6rem 1rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control-shopnest::placeholder {
+    color: var(--color-muted);
+}
+
+.form-control-shopnest:focus {
+    outline: none;
+    border-color: var(--color-forest);
+    box-shadow: 0 0 0 3px rgba(38, 59, 53, 0.12);
+    background-color: var(--color-white);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. ALERT / NOTIFICATION SYSTEM
+   -------------------------------------------------------------------------- */
+.alert-shopnest {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.alert-shopnest-success {
+    background-color: rgba(38, 59, 53, 0.08);
+    color: var(--color-forest);
+    border-left: 4px solid var(--color-forest);
+}
+
+.alert-shopnest-warning {
+    background-color: rgba(177, 139, 98, 0.1);
+    color: #7a5c35;
+    border-left: 4px solid var(--color-bronze);
+}
+
+.alert-shopnest-danger {
+    background-color: rgba(220, 53, 69, 0.08);
+    color: #b02a37;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-shopnest-info {
+    background-color: rgba(13, 110, 253, 0.08);
+    color: #0a4bab;
+    border-left: 4px solid #0d6efd;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. BREADCRUMBS
+   -------------------------------------------------------------------------- */
+.breadcrumb-shopnest {
+    background-color: transparent;
+    padding: 0.75rem 0;
+    margin-bottom: 1rem;
+}
+
+.breadcrumb-shopnest .breadcrumb-item {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.breadcrumb-shopnest .breadcrumb-item + .breadcrumb-item::before {
+    content: '/';
+    color: var(--color-border);
+}
+
+.breadcrumb-shopnest .breadcrumb-item a {
+    color: var(--color-muted);
+    transition: color var(--transition);
+}
+
+.breadcrumb-shopnest .breadcrumb-item a:hover {
+    color: var(--color-forest);
+}
+
+.breadcrumb-shopnest .breadcrumb-item.active {
+    color: var(--color-charcoal);
+    font-weight: 500;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. SECTION DIVIDERS & SEPARATORS
+   -------------------------------------------------------------------------- */
+.divider-shopnest {
+    border: none;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 1.5rem 0;
+}
+
+.divider-bronze {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-bronze), transparent);
+    margin: 1.5rem 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. ANNOUNCEMENT BAR
+   -------------------------------------------------------------------------- */
+.announcement-bar {
+    background-color: var(--color-forest);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-align: center;
+    padding: 0.45rem 1rem;
+    line-height: 1.4;
+}
+
+.announcement-bar a {
+    color: var(--color-bronze);
+    text-decoration: underline;
+}
+
+.announcement-bar a:hover {
+    color: var(--color-bronze-light);
+}
+
+
+/* --------------------------------------------------------------------------
+   13. NAVBAR — MAIN STYLES
+   -------------------------------------------------------------------------- */
+.main-navbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-navbar);
+    box-shadow: var(--shadow-sm);
+}
+
+.main-navbar {
+    background-color: var(--color-white) !important;
+    border-bottom: 1px solid var(--color-border);
+    z-index: var(--z-navbar) !important;
+}
+
+.main-navbar .dropdown-menu {
+    z-index: var(--z-dropdown) !important;
+}
+
+/* Logo / Brand */
+.navbar-brand-shopnest {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-forest) !important;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.navbar-brand-shopnest:hover {
+    color: var(--color-forest-light) !important;
+}
+
+.navbar-brand-shopnest .brand-accent {
+    color: var(--color-bronze);
+}
 
 .navbar-brand .shopy {
-    height: 55px !important; 
+    height: 55px !important;
     width: auto !important;
     display: block !important;
     object-fit: contain;
@@ -44,25 +479,83 @@ body {
     }
 }
 
-.logo-text {
-    letter-spacing: -0.5px;
+/* Search Bar */
+.navbar-search-form .form-control {
+    border-color: var(--color-border);
+    background-color: var(--color-bg);
+    color: var(--color-charcoal);
+    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+    box-shadow: none;
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
 }
 
-/* Nav Link Styling & Hover Effects */
+.navbar-search-form .form-control::placeholder {
+    color: var(--color-muted);
+}
+
+.navbar-search-form .form-control:focus {
+    background-color: var(--color-white);
+    border-color: var(--color-forest);
+    box-shadow: 0 0 0 3px rgba(38, 59, 53, 0.1);
+    outline: none;
+}
+
+.navbar-search-form .btn-search {
+    background-color: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-white);
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    padding: 0.5rem 1.1rem;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.navbar-search-form .btn-search:hover {
+    background-color: var(--color-forest-light);
+    border-color: var(--color-forest-light);
+}
+
+/* Legacy search-form class (kept for compatibility) */
+.search-form .form-control {
+    border-color: var(--color-border);
+    background-color: var(--color-bg);
+    box-shadow: none;
+    transition: all var(--transition);
+}
+
+.search-form .form-control:focus {
+    background-color: var(--color-white) !important;
+    border-color: var(--color-forest);
+    box-shadow: 0 0 0 3px rgba(38, 59, 53, 0.1);
+}
+
+.search-form .btn {
+    border-color: var(--color-border);
+    transition: background-color var(--transition);
+}
+
+.search-form .btn:hover {
+    background-color: var(--color-ivory-dark);
+    color: var(--color-charcoal);
+}
+
+/* Nav Links */
 .navbar-nav .nav-link {
-    color: var(--dark-color);
+    color: var(--color-charcoal);
+    font-weight: 500;
     padding: 0.5rem 0.8rem;
-    transition: color var(--transition-speed) ease;
+    transition: color var(--transition);
     position: relative;
+    font-size: 0.95rem;
 }
 
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link.active {
-    color: var(--primary-color);
+    color: var(--color-forest);
 }
 
 @media (min-width: 992px) {
-    /* Create bottom underline pseudo-element for standard nav links */
     .navbar-nav .nav-link:not(.dropdown-toggle)::after {
         content: '';
         position: absolute;
@@ -70,96 +563,230 @@ body {
         height: 2px;
         bottom: 0;
         left: 50%;
-        background-color: var(--primary-color);
-        transition: all var(--transition-speed) ease;
+        background-color: var(--color-bronze);
+        transition: all var(--transition);
         transform: translateX(-50%);
     }
 
-    /* Expand underline on hover or when active */
     .navbar-nav .nav-link:not(.dropdown-toggle):hover::after,
     .navbar-nav .nav-link:not(.dropdown-toggle).active::after {
         width: 70%;
     }
 }
 
-.main-navbar {
-    z-index: 1055 !important;
-}
-
-.main-navbar .dropdown-menu {
-    z-index: 1060 !important;
-}
-
-/* Search Bar Styling */
-.search-form .form-control {
-    border-color: var(--border-color);
-    box-shadow: none;
-    transition: all var(--transition-speed) ease;
-}
-
-.search-form .form-control:focus {
-    background-color: #fff !important;
-    border-color: var(--primary-color);
-}
-
-.search-form .btn {
-    border-color: var(--border-color);
-    transition: background-color var(--transition-speed) ease;
-}
-
-.search-form .btn:hover {
-    background-color: var(--border-color);
-    color: var(--dark-color);
-}
-
 /* Dropdown Menus */
 .dropdown-menu {
-    border-radius: 0.5rem;
-    font-size: 0.95rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    font-size: 0.9rem;
     margin-top: 0.5rem;
+    background-color: var(--color-white);
 }
 
 .dropdown-item {
-    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    color: var(--color-charcoal);
+    transition: background-color var(--transition), color var(--transition);
+    padding: 0.55rem 1.2rem;
 }
 
 .dropdown-item:hover {
-    background-color: var(--light-bg);
-    color: var(--primary-color);
+    background-color: var(--color-bg);
+    color: var(--color-forest);
 }
 
 .dropdown-item:hover i {
-    color: var(--primary-color) !important;
+    color: var(--color-bronze) !important;
 }
 
-/* Action Icons & Badges */
-.btn-icon {
+/* Navbar Action Icons */
+.navbar-action-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 40px;
     height: 40px;
     border-radius: 50%;
+    color: var(--color-charcoal);
     text-decoration: none;
-    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    font-size: 1.1rem;
+    position: relative;
+    transition: background-color var(--transition), color var(--transition);
 }
 
-.btn-icon:hover {
-    background-color: var(--light-bg);
-    color: var(--primary-color) !important;
+.navbar-action-icon:hover {
+    background-color: var(--color-bg);
+    color: var(--color-forest) !important;
 }
 
-.btn-icon .badge {
-    font-size: 0.65rem;
-    padding: 0.25em 0.45em;
+.navbar-action-icon .badge {
+    font-size: 0.6rem;
+    min-width: 18px;
+    height: 18px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background-color: var(--color-bronze);
+    color: var(--color-white);
+    font-weight: 700;
+    border-radius: var(--radius-pill);
 }
 
+/* Search Bar — Modern Pill Style */
+.navbar-search-pill-form {
+    width: 100%;
+}
 
-/* ========================================================================== 
-   MOBILE NAVBAR ACTIONS
-   Wishlist + Cart + User + Menu
-   ========================================================================== */
+.search-pill-group {
+    background-color: var(--color-bg) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-pill) !important;
+    overflow: hidden;
+    transition: all var(--transition);
+}
 
+.search-pill-group:focus-within {
+    background-color: var(--color-white) !important;
+    border-color: var(--color-forest) !important;
+    box-shadow: 0 0 0 3px rgba(38, 59, 53, 0.12) !important;
+}
+
+.search-pill-input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.55rem 1.25rem !important;
+    font-size: 0.9rem !important;
+    color: var(--color-charcoal) !important;
+}
+
+.search-pill-input::placeholder {
+    color: var(--color-muted) !important;
+}
+
+.search-pill-btn {
+    background: transparent !important;
+    border: none !important;
+    color: var(--color-muted) !important;
+    padding: 0.55rem 1.25rem !important;
+    font-size: 0.95rem !important;
+    transition: color var(--transition);
+}
+
+.search-pill-btn:hover {
+    color: var(--color-forest) !important;
+}
+
+/* Editorial Desktop Action Items (Account, Wishlist, Cart with labels below) */
+.editorial-nav-action {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--color-charcoal);
+    font-size: 0.72rem;
+    font-weight: 500;
+    transition: color var(--transition);
+    cursor: pointer;
+    min-width: 44px;
+}
+
+.editorial-nav-action:hover {
+    color: var(--color-bronze);
+}
+
+.editorial-nav-action .action-icon-wrap {
+    font-size: 1.25rem;
+    line-height: 1;
+    margin-bottom: 3px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.editorial-nav-action .action-icon-wrap .badge {
+    font-size: 0.55rem;
+    padding: 0.2em 0.45em;
+    min-width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background-color: #d9534f !important;
+}
+
+.editorial-nav-action .action-label {
+    letter-spacing: 0.3px;
+    line-height: 1;
+}
+
+/* Green Category Bar (Editorial Style) */
+.category-nav-bar {
+    background-color: var(--color-forest);
+    min-height: 42px;
+}
+
+.category-nav-bar .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.cat-nav-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 42px;
+    background-color: #1F302B;
+    color: var(--color-white);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color var(--transition), color var(--transition);
+    flex-shrink: 0;
+}
+
+.cat-nav-home:hover {
+    background-color: #162420;
+    color: var(--color-bronze);
+}
+
+.cat-nav-item {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.65rem 1.15rem;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    transition: color var(--transition), background-color var(--transition);
+}
+
+.cat-nav-item:hover {
+    color: var(--color-bronze-light);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.cat-nav-all {
+    font-weight: 600;
+    background-color: rgba(0, 0, 0, 0.12);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cat-nav-scroll::-webkit-scrollbar {
+    display: none;
+}
+.cat-nav-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Mobile Navbar Actions */
 .mobile-navbar-actions {
     display: flex;
     align-items: center;
@@ -175,23 +802,16 @@ body {
     justify-content: center;
     border-radius: 50%;
     font-size: 18px;
+    color: var(--color-charcoal);
     position: relative;
-    transition:
-        background-color var(--transition-speed) ease,
-        color var(--transition-speed) ease,
-        transform var(--transition-speed) ease;
+    transition: background-color var(--transition), color var(--transition), transform var(--transition);
 }
 
 .mobile-nav-icon:hover {
-    background-color: var(--light-bg);
-    color: var(--primary-color) !important;
+    background-color: var(--color-bg);
+    color: var(--color-forest) !important;
     transform: translateY(-1px);
 }
-
-
-/* ========================================================================== 
-   MOBILE BADGES
-   ========================================================================== */
 
 .mobile-nav-icon .badge {
     font-size: 0.58rem;
@@ -202,12 +822,9 @@ body {
     align-items: center;
     justify-content: center;
     line-height: 1;
+    background-color: var(--color-bronze);
+    color: var(--color-white);
 }
-
-
-/* ========================================================================== 
-   MOBILE MENU BUTTON
-   ========================================================================== */
 
 .mobile-menu-toggle {
     width: 38px;
@@ -217,29 +834,25 @@ body {
     justify-content: center;
 }
 
-
-/* Remove Bootstrap's default button outline */
 .mobile-menu-toggle:focus {
     box-shadow: none !important;
 }
-
-
-/* ========================================================================== 
-   MOBILE USER DROPDOWN
-   ========================================================================== */
 
 .mobile-user-dropdown {
     min-width: 220px;
     margin-top: 8px !important;
 }
 
+/* Dropdown toggle: remove default caret */
+.dropdown-toggle-no-caret::after {
+    display: none !important;
+}
 
-/* ========================================================================== 
-   MOBILE BREAKPOINT
-   ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   14. NAVBAR — RESPONSIVE OVERRIDES
+   -------------------------------------------------------------------------- */
 @media (max-width: 991.98px) {
-
     .main-navbar .container {
         position: relative;
     }
@@ -248,23 +861,14 @@ body {
         margin-left: auto;
     }
 
-    /*
-       Keep logo and mobile icons on the same row.
-    */
     .logo-text {
         margin-right: 8px;
     }
 
-    /*
-       Make sure collapse opens below the main navbar row.
-    */
     .navbar-collapse {
         width: 100%;
     }
 
-    /*
-       Mobile menu links spacing.
-    */
     .navbar-nav {
         padding-top: 12px;
     }
@@ -273,38 +877,23 @@ body {
         padding: 0.7rem 0.25rem;
     }
 
-    /*
-       Search bar inside mobile menu.
-    */
-    .search-form {
+    .search-form,
+    .navbar-search-form {
         width: 100%;
         margin-left: 0 !important;
         margin-right: 0 !important;
         margin-top: 10px !important;
         margin-bottom: 10px !important;
     }
-
-    /*
-       Remove desktop action icons completely on mobile.
-    */
-    .d-lg-flex {
-        display: none !important;
-    }
 }
 
-
-/* ========================================================================== 
-   SMALL MOBILE SCREENS
-   ========================================================================== */
-
 @media (max-width: 575.98px) {
-
     .main-navbar {
         padding-top: 0.65rem !important;
         padding-bottom: 0.65rem !important;
     }
 
-    .logo-text {
+    .navbar-brand-shopnest {
         font-size: 1.45rem !important;
         letter-spacing: -0.6px;
     }
@@ -335,14 +924,8 @@ body {
     }
 }
 
-
-/* ========================================================================== 
-   EXTRA SMALL MOBILE
-   ========================================================================== */
-
 @media (max-width: 380px) {
-
-    .logo-text {
+    .navbar-brand-shopnest {
         font-size: 1.25rem !important;
     }
 
@@ -362,38 +945,247 @@ body {
 }
 
 
-/* ==========================================================================
-   FOOTER SECTION STYLES (CONFLICT FIXED)
-   ========================================================================== */
-
-/* Footer Typography & Spacing */
-.tracking-tight {
-    letter-spacing: -0.025em;
+/* --------------------------------------------------------------------------
+   15. FOOTER STYLES
+   -------------------------------------------------------------------------- */
+.footer-shopnest {
+    background-color: var(--color-forest);
+    color: rgba(255, 255, 255, 0.8);
 }
 
-.tracking-wider {
-    letter-spacing: 0.05em;
+/* Newsletter Section */
+.footer-newsletter {
+    background-color: var(--color-forest-dark);
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Explicit Light Text Color for Muted Footer Elements */
-footer .text-muted,
-footer p.text-muted {
-    color: rgba(255, 255, 255, 0.7) !important;
+.footer-newsletter .newsletter-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-white);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
 }
 
-/* Footer Navigation Links */
-.footer-links a {
-    color: rgba(255, 255, 255, 0.75) !important;
-    transition: color var(--transition-speed, 0.25s) ease, transform var(--transition-speed, 0.25s) ease;
+.footer-newsletter .newsletter-subtitle {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.875rem;
+}
+
+.footer-newsletter .form-control {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: var(--color-white) !important;
+    border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+    padding: 0.65rem 1.2rem;
+    font-size: 0.9rem;
+    box-shadow: none;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.footer-newsletter .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.footer-newsletter .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: var(--color-bronze) !important;
+    box-shadow: 0 0 0 3px rgba(177, 139, 98, 0.2) !important;
+    outline: none;
+}
+
+.footer-newsletter .btn-subscribe {
+    background-color: var(--color-bronze);
+    border-color: var(--color-bronze);
+    color: var(--color-white);
+    font-weight: 600;
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    padding: 0.65rem 1.4rem;
+    transition: background-color var(--transition), border-color var(--transition);
+    white-space: nowrap;
+}
+
+.footer-newsletter .btn-subscribe:hover {
+    background-color: var(--color-bronze-light);
+    border-color: var(--color-bronze-light);
+}
+
+/* Footer Main Content */
+.footer-main {
+    padding: 3rem 0 2rem;
+}
+
+/* Footer Brand */
+.footer-brand-logo {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-white);
+    letter-spacing: -0.5px;
+    text-decoration: none;
     display: inline-block;
+    margin-bottom: 0.75rem;
+    transition: color var(--transition);
+}
+
+.footer-brand-logo:hover {
+    color: var(--color-bronze);
+}
+
+.footer-brand-logo .brand-accent {
+    color: var(--color-bronze);
+}
+
+.footer-brand-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    max-width: 280px;
+}
+
+/* Footer Headings */
+.footer-col-title {
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-white);
+    margin-bottom: 1.2rem;
+    position: relative;
+    padding-bottom: 0.6rem;
+}
+
+.footer-col-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background-color: var(--color-bronze);
+    border-radius: var(--radius-pill);
+}
+
+/* Footer Links */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color var(--transition), transform var(--transition);
+}
+
+.footer-links a::before {
+    content: '›';
+    color: var(--color-bronze);
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform var(--transition);
 }
 
 .footer-links a:hover {
-    color: #6f44dd !important;
-    transform: translateX(3px);
+    color: var(--color-white);
+    transform: translateX(4px);
 }
 
-/* Newsletter Input & Buttons */
+/* Footer Contact Info */
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-contact-item i {
+    color: var(--color-bronze);
+    margin-top: 2px;
+    flex-shrink: 0;
+    width: 16px;
+}
+
+/* Social Icons */
+.footer-social-icons {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.social-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.8) !important;
+    background-color: transparent;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.social-icon-btn:hover {
+    background-color: var(--color-bronze);
+    border-color: var(--color-bronze);
+    color: var(--color-white) !important;
+    transform: translateY(-3px);
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+    background-color: var(--color-forest-dark);
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-bottom .copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.footer-bottom .payment-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-bottom .payment-icons i {
+    transition: color var(--transition);
+}
+
+.footer-bottom .payment-icons i:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Footer divider */
+.footer-divider {
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 0;
+}
+
+/* Footer form inputs override */
 footer .form-control {
     background-color: rgba(255, 255, 255, 0.08) !important;
     border-color: rgba(255, 255, 255, 0.15) !important;
@@ -406,27 +1198,142 @@ footer .form-control::placeholder {
 
 footer .form-control:focus {
     background-color: rgba(255, 255, 255, 0.15) !important;
-    border-color: var(--primary-color) !important;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+    border-color: var(--color-bronze) !important;
+    box-shadow: 0 0 0 0.25rem rgba(177, 139, 98, 0.25) !important;
     color: #ffffff !important;
 }
 
-/* Social Media Button States */
-.social-icon-btn {
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    display: inline-flex;
+/* Footer muted text fix */
+footer .text-muted,
+footer p.text-muted {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Footer link legacy */
+.footer-links a {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.footer-links a:hover {
+    color: var(--color-white) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   16. SECTION HEADINGS
+   -------------------------------------------------------------------------- */
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-charcoal);
+    margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title-accent {
+    display: inline-block;
+    position: relative;
+}
+
+.section-title-accent::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-bronze), transparent);
+    border-radius: var(--radius-pill);
+}
+
+
+/* --------------------------------------------------------------------------
+   17. MISCELLANEOUS UTILITIES
+   -------------------------------------------------------------------------- */
+.bg-ivory  { background-color: var(--color-bg) !important; }
+.bg-forest { background-color: var(--color-forest) !important; }
+.bg-bronze { background-color: var(--color-bronze) !important; }
+.bg-white-card { background-color: var(--color-white) !important; }
+
+.border-shopnest { border-color: var(--color-border) !important; }
+.border-forest   { border-color: var(--color-forest) !important; }
+.border-bronze   { border-color: var(--color-bronze) !important; }
+
+.rounded-shopnest { border-radius: var(--radius-md) !important; }
+
+.shadow-shopnest-xs { box-shadow: var(--shadow-xs) !important; }
+.shadow-shopnest-sm { box-shadow: var(--shadow-sm) !important; }
+.shadow-shopnest-md { box-shadow: var(--shadow-md) !important; }
+
+/* Loading spinner */
+.spinner-forest {
+    color: var(--color-forest);
+}
+
+/* Overlay */
+.overlay-dark {
+    background-color: rgba(38, 59, 53, 0.6);
+    backdrop-filter: blur(2px);
+}
+
+/* Price display */
+.price-tag {
+    font-weight: 700;
+    color: var(--color-forest);
+    font-size: 1.1rem;
+}
+
+.price-original {
+    text-decoration: line-through;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.price-discount {
+    color: var(--color-bronze);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Star ratings */
+.star-rating {
+    color: var(--color-bronze);
+}
+
+/* Scroll to top */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 42px;
+    height: 42px;
+    background-color: var(--color-forest);
+    color: var(--color-white);
+    border: none;
+    border-radius: 50%;
+    display: flex;
     align-items: center;
     justify-content: center;
-    border-color: rgba(255, 255, 255, 0.2) !important;
-    color: #ffffff !important;
-    transition: background-color var(--transition-speed, 0.25s) ease, border-color var(--transition-speed, 0.25s) ease, transform var(--transition-speed, 0.25s) ease;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: background-color var(--transition), transform var(--transition);
+    z-index: var(--z-toast);
+    opacity: 0;
+    pointer-events: none;
 }
 
-.social-icon-btn:hover {
-    background-color: var(--primary-color) !important;
-    border-color: var(--primary-color) !important;
-    color: #ffffff !important;
-    transform: translateY(-2px);
+.scroll-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+    background-color: var(--color-bronze);
+    transform: translateY(-3px);
 }

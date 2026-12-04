@@ -1,27 +1,42 @@
 {% extends "client/base.html" %}
 {% load static %}
 
+{% block title %}Register | SHOPNEST{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/auth.css' %}">
-
 {% endblock %}
 
 {% block content %}
-<div class="auth-wrapper py-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-6 col-xl-5">
-                <div class="card auth-card register-card p-4 p-sm-5">
-                    <div class="text-center mb-4">
-                        <h3 class="fw-bold">Create Account</h3>
-                        <p class="text-muted">Join ShopNest for seamless shopping</p>
+<div class="auth-wrapper">
+    <div class="container d-flex justify-content-center">
+        <div class="auth-split-card d-flex flex-column flex-lg-row">
+
+            <!-- LEFT: BOTANICAL LUXURY BRAND PANEL -->
+            <div class="col-lg-5 auth-brand-panel">
+                <div class="auth-brand-inner">
+                    <div class="auth-brand-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
                     </div>
+                    <h2 class="auth-brand-title">SHOPNEST</h2>
+                    <p class="auth-brand-tagline">Shop Smart. Live Better.</p>
+                    <p class="small text-white-50 mt-3 d-none d-lg-block" style="max-width: 240px; margin: 0 auto; line-height: 1.6;">
+                        Join thousands of members enjoying curated collections, early sales, and premium support.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RIGHT: REGISTER FORM PANEL -->
+            <div class="col-lg-7 auth-form-panel d-flex flex-column justify-content-center">
+                <div>
+                    <h2 class="auth-title">Create Account</h2>
+                    <p class="auth-subtitle">Sign up for an exclusive shopping experience</p>
 
                     {% if messages %}
                         {% for message in messages %}
-                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 mb-3 small" role="alert">
                                 {{ message }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         {% endfor %}
                     {% endif %}
@@ -29,48 +44,52 @@
                     <form method="POST" id="registerForm" novalidate>
                         {% csrf_token %}
                         <div class="mb-3">
-                            <label for="id_username" class="form-label fw-semibold">Username</label>
-                            <input type="text" name="username" class="form-control" id="id_username" required>
+                            <label for="id_username" class="form-label">Username</label>
+                            <input type="text" name="username" class="form-control" id="id_username" placeholder="Choose a username" required autofocus>
                         </div>
 
                         <div class="mb-3">
-                            <label for="id_email" class="form-label fw-semibold">Email address</label>
-                            <input type="email" name="email" class="form-control" id="id_email" required>
+                            <label for="id_email" class="form-label">Email Address</label>
+                            <input type="email" name="email" class="form-control" id="id_email" placeholder="name@example.com" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="id_password" class="form-label fw-semibold">Password</label>
+                            <label for="id_password" class="form-label">Password</label>
                             <div class="input-group">
-                                <input type="password" name="password" class="form-control" id="id_password" required>
-                                <button class="btn btn-outline-secondary input-group-text-btn" type="button" onclick="togglePassword('id_password', 'toggleIcon1')">
+                                <input type="password" name="password" class="form-control" id="id_password" placeholder="Create a strong password" required>
+                                <button class="btn btn-outline-secondary input-group-text-btn" type="button" onclick="togglePassword('id_password', 'toggleIcon1')" aria-label="Toggle password view">
                                     <i class="fa-regular fa-eye" id="toggleIcon1"></i>
                                 </button>
                             </div>
-                            <div class="progress mt-2" style="height: 5px;">
+                            <div class="progress mt-2" style="height: 4px;">
                                 <div id="password-strength" class="progress-bar password-strength-bar" role="progressbar" style="width: 0%;"></div>
                             </div>
-                            <small id="strength-text" class="form-text text-muted"></small>
+                            <small id="strength-text" class="form-text text-muted" style="font-size: 0.75rem;"></small>
                         </div>
 
                         <div class="mb-4">
-                            <label for="id_confirm_password" class="form-label fw-semibold">Confirm Password</label>
+                            <label for="id_confirm_password" class="form-label">Confirm Password</label>
                             <div class="input-group">
-                                <input type="password" name="confirm_password" class="form-control" id="id_confirm_password" required>
-                                <button class="btn btn-outline-secondary input-group-text-btn" type="button" onclick="togglePassword('id_confirm_password', 'toggleIcon2')">
+                                <input type="password" name="confirm_password" class="form-control" id="id_confirm_password" placeholder="Repeat your password" required>
+                                <button class="btn btn-outline-secondary input-group-text-btn" type="button" onclick="togglePassword('id_confirm_password', 'toggleIcon2')" aria-label="Toggle password view">
                                     <i class="fa-regular fa-eye" id="toggleIcon2"></i>
                                 </button>
                             </div>
                             <small id="confirm-error" class="text-danger small d-none">Passwords do not match!</small>
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Register</button>
+                        <button type="submit" class="btn btn-auth-submit">Create Account</button>
                     </form>
 
-                    <div class="text-center mt-4">
-                        <p class="text-muted mb-0">Already have an account? <a href="{% url 'login' %}" class="text-primary text-decoration-none fw-semibold">Sign In</a></p>
+                    <div class="text-center mt-4 pt-2 border-top" style="border-color: #E6E1D7 !important;">
+                        <p class="text-muted small mb-0">
+                            Already have an account? 
+                            <a href="{% url 'login' %}" class="fw-bold text-decoration-none" style="color: var(--color-forest, #263B35);">Sign In</a>
+                        </p>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </div>
@@ -88,27 +107,40 @@ function togglePassword(inputId, iconId) {
     }
 }
 
-document.getElementById('id_password').addEventListener('input', function() {
+document.getElementById('id_password').addEventListener('input', function () {
     const val = this.value;
     const bar = document.getElementById('password-strength');
     const text = document.getElementById('strength-text');
     let score = 0;
-
-    if (val.length >= 8) score++;
+    if (val.length >= 6) score++;
+    if (val.length >= 10) score++;
     if (/[A-Z]/.test(val)) score++;
     if (/[0-9]/.test(val)) score++;
     if (/[^A-Za-z0-9]/.test(val)) score++;
 
-    switch(score) {
-        case 0:
-        case 1:
-            bar.style.width = '25%'; bar.className = 'progress-bar bg-danger'; text.textContent = 'Weak'; break;
-        case 2:
-            bar.style.width = '50%'; bar.className = 'progress-bar bg-warning'; text.textContent = 'Medium'; break;
-        case 3:
-            bar.style.width = '75%'; bar.className = 'progress-bar bg-info'; text.textContent = 'Good'; break;
-        case 4:
-            bar.style.width = '100%'; bar.className = 'progress-bar bg-success'; text.textContent = 'Strong'; break;
+    const levels = [
+        { width: '0%', color: '', text: '' },
+        { width: '20%', color: 'bg-danger', text: 'Very Weak' },
+        { width: '40%', color: 'bg-warning', text: 'Weak' },
+        { width: '60%', color: 'bg-info', text: 'Fair' },
+        { width: '80%', color: 'bg-primary', text: 'Good' },
+        { width: '100%', color: 'bg-success', text: 'Strong' }
+    ];
+
+    const current = levels[score] || levels[0];
+    bar.style.width = current.width;
+    bar.className = 'progress-bar password-strength-bar ' + current.color;
+    text.textContent = current.text;
+});
+
+document.getElementById('id_confirm_password').addEventListener('input', function () {
+    const p1 = document.getElementById('id_password').value;
+    const p2 = this.value;
+    const err = document.getElementById('confirm-error');
+    if (p2.length > 0 && p1 !== p2) {
+        err.classList.remove('d-none');
+    } else {
+        err.classList.add('d-none');
     }
 });
 </script>

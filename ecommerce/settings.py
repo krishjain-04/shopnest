@@ -5,10 +5,20 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Quick-start development settings
-SECRET_KEY = 'django-insecure-p&aa(q5j#69qa(ep#$ug_p)kz=vicab7+2xbm^(&6dav6pm4jf'
-DEBUG = True
-ALLOWED_HOSTS = ['shopnest-nr57.onrender.com', '127.0.0.1', 'localhost']
-# Application definition
+
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "local-development-key-change-before-deployment"
+)
+
+DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
+
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS",
+    "127.0.0.1,localhost"
+).split(",")
+
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -50,9 +60,12 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
 
+
                 # Cart and Wishlist processors
                 'cart.views.cart_context',
                 'products.context_processors.wishlist_processor',
+                'products.context_processors.categories_processor',
+
             ],
         },
     },
@@ -102,6 +115,19 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+
+
+# Cloudinary Media Storage
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+
 # Authentication Redirect Settings
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'profile'
@@ -114,6 +140,12 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'jainkrish38685@gmail.com'        
-EMAIL_HOST_PASSWORD = 'owof eejp bwkl vabm'         
-DEFAULT_FROM_EMAIL = 'ShopNest Support <jainkrish38685@gmail.com>'
+
+EMAIL_HOST_USER = os.environ.get(
+    "EMAIL_HOST_USER",
+    "jainkrish38685@gmail.com"
+)
+
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+
+DEFAULT_FROM_EMAIL = f"ShopNest Support <{EMAIL_HOST_USER}>"

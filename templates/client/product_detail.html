@@ -347,7 +347,7 @@
                                 type="button"
                                 id="addToCartBtn"
                                 data-url="{% url 'add_to_cart' product.id %}"
-                                class="btn btn-dark btn-lg flex-grow-1"
+                                class="btn btn-add-cart btn-lg flex-grow-1 py-3"
                                 {% if product.stock == 0 %}disabled{% endif %}
                             >
                                 <i class="fa-solid fa-cart-shopping me-2"></i>
@@ -358,7 +358,7 @@
                                 type="button"
                                 id="buyNowBtn"
                                 data-url="{% url 'buy_now' product.id %}"
-                                class="btn btn-outline-dark btn-lg flex-grow-1"
+                                class="btn btn-buy-now btn-lg flex-grow-1 py-3"
                                 {% if product.stock == 0 %}disabled{% endif %}
                             >
                                 <i class="fa-solid fa-bolt me-2"></i>

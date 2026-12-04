@@ -1,108 +1,212 @@
 {% extends 'client/base.html' %}
 {% load static %}
 
-{% block title %}Order #{{ order.order_id }}{% endblock %}
+{% block title %}Order #{{ order.order_id }} — SHOPNEST{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/orders.css' %}">
+<style>
+    .order-detail-page {
+        background-color: var(--color-ivory, #F5F3ED);
+        min-height: 80vh;
+    }
+    .order-page-title {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        color: var(--color-charcoal, #292B28);
+    }
+    .order-info-card {
+        background-color: #FFFFFF;
+        border: 1px solid var(--color-beige-border, #E6E1D7);
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(38, 59, 53, 0.04);
+    }
+    .order-card-header {
+        background-color: #FAF8F5;
+        border-bottom: 1px solid var(--color-beige-border, #E6E1D7);
+        padding: 1.1rem 1.5rem;
+        border-top-left-radius: 14px;
+        border-top-right-radius: 14px;
+    }
+    .order-card-header h5 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        color: var(--color-forest, #263B35);
+        margin: 0;
+    }
+    .order-table th {
+        background-color: #FAF8F5;
+        color: var(--color-muted, #77766F);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        padding: 0.9rem 1.25rem;
+        border-bottom: 1px solid var(--color-beige-border, #E6E1D7);
+    }
+    .order-table td {
+        padding: 1rem 1.25rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #F0ECE4;
+        color: var(--color-charcoal, #292B28);
+    }
+    .order-item-img {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid var(--color-beige-border, #E6E1D7);
+    }
+    .btn-download-inv {
+        background-color: var(--color-forest, #263B35);
+        border: 1px solid var(--color-forest, #263B35);
+        color: #FFFFFF;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0.6rem 1.25rem;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+    .btn-download-inv:hover {
+        background-color: #1A2B26;
+        border-color: #1A2B26;
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(38, 59, 53, 0.15);
+    }
+    .btn-cancel-action {
+        background-color: transparent;
+        border: 1px solid #DC3545;
+        color: #DC3545;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0.5rem 1.2rem;
+        transition: all 0.2s ease;
+    }
+    .btn-cancel-action:hover {
+        background-color: #DC3545;
+        color: #FFFFFF;
+    }
+    .btn-luxury-back {
+        background-color: #FFFFFF;
+        border: 1px solid var(--color-beige-border, #E6E1D7);
+        color: var(--color-charcoal, #292B28);
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.88rem;
+        padding: 0.45rem 1rem;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .btn-luxury-back:hover {
+        border-color: var(--color-forest, #263B35);
+        color: var(--color-forest, #263B35);
+        background-color: #FAF8F5;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
+<div class="order-detail-page py-4 py-lg-5">
+    <div class="container">
 
-<div class="container py-4">
+        <!-- HEADER & BREADCRUMB -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div>
+                <nav aria-label="breadcrumb" class="mb-2">
+                    <ol class="breadcrumb bg-transparent p-0 mb-0 fs-7">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-decoration-none text-muted"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'my_orders' %}" class="text-decoration-none text-muted">My Orders</a></li>
+                        <li class="breadcrumb-item active fw-semibold" style="color: var(--color-forest, #263B35);" aria-current="page">Order #{{ order.order_id }}</li>
+                    </ol>
+                </nav>
+                <h2 class="order-page-title mb-0">Order Details</h2>
+            </div>
+            <div>
+                <a href="{% url 'my_orders' %}" class="btn btn-luxury-back">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Back to Orders
+                </a>
+            </div>
+        </div>
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold mb-0">
-            Order Details
-        </h3>
-        <a href="{% url 'my_orders' %}" class="btn btn-outline-secondary btn-sm">
-            <i class="fa-solid fa-arrow-left me-1"></i>
-            Back to Orders
-        </a>
-    </div>
-
-    <!-- ORDER STATUS -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
-            <h6 class="fw-bold mb-3">
-                Order Status:
-                {% if order.status == 'Cancelled' %}
-                    <span class="text-danger">
-                        <i class="fa-solid fa-circle-xmark me-1"></i>
-                        Cancelled
-                    </span>
-                {% elif order.status == 'Delivered' %}
-                    <span class="text-success">
-                        <i class="fa-solid fa-circle-check me-1"></i>
-                        Delivered
-                    </span>
-                {% elif order.status == 'Shipped' %}
-                    <span class="text-info">
-                        <i class="fa-solid fa-truck me-1"></i>
-                        Shipped
-                    </span>
-                {% else %}
-                    <span class="text-primary">
-                        {{ order.status }}
-                    </span>
-                {% endif %}
-            </h6>
+        <!-- ORDER STATUS CARD -->
+        <div class="order-info-card mb-4 p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom border-beige">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted fs-7">Order Reference:</span>
+                    <strong class="text-dark">#{{ order.order_id }}</strong>
+                    <span class="text-muted fs-8 ms-2">({{ order.created_at|date:"F d, Y · h:i A"|default:"Recently placed" }})</span>
+                </div>
+                <div>
+                    {% if order.status == 'Cancelled' %}
+                        <span class="badge status-badge-cancelled px-3 py-2 rounded-pill fw-semibold">
+                            <i class="fa-solid fa-circle-xmark me-1"></i> Cancelled
+                        </span>
+                    {% elif order.status == 'Delivered' %}
+                        <span class="badge status-badge-delivered px-3 py-2 rounded-pill fw-semibold">
+                            <i class="fa-solid fa-circle-check me-1"></i> Delivered
+                        </span>
+                    {% elif order.status == 'Shipped' %}
+                        <span class="badge status-badge-shipped px-3 py-2 rounded-pill fw-semibold">
+                            <i class="fa-solid fa-truck me-1"></i> Shipped
+                        </span>
+                    {% else %}
+                        <span class="badge status-badge-pending px-3 py-2 rounded-pill fw-semibold">
+                            <i class="fa-solid fa-clock me-1"></i> {{ order.status }}
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
 
             {% if order.status == 'Cancelled' %}
-                <!-- CANCELLED STATE -->
-                <div class="alert alert-danger d-flex align-items-center mb-0">
+                <!-- CANCELLED ALERT -->
+                <div class="alert alert-danger d-flex align-items-center mb-0 rounded-3 border-danger-subtle bg-danger-subtle text-danger">
                     <i class="fa-solid fa-circle-xmark fs-4 me-3"></i>
                     <div>
-                        <strong>Order Cancelled</strong>
-                        <div class="small mt-1">
-                            This order has been cancelled successfully.
+                        <strong>This order has been cancelled</strong>
+                        <div class="small mt-1 text-danger-emphasis">
+                            No further processing or dispatch will occur for this order.
                         </div>
                     </div>
                 </div>
             {% else %}
-                                <div class="status-timeline">
-    {% for st in statuses %}
-        <div class="timeline-step 
-            {% if forloop.counter0 < current_status_index %}completed{% endif %}
-            {% if forloop.counter0 == current_status_index %}active{% endif %}">
-            
-            <div class="step-icon">
-                {% if forloop.counter0 <= current_status_index %}
-                    <i class="fa-solid fa-check"></i>
-                {% else %}
-                    {{ forloop.counter }}
-                {% endif %}
-            </div>
-
-            <div class="small fw-semibold mt-2">
-                {{ st }}
-            </div>
-        </div>
-    {% endfor %}
-</div>
+                <!-- STATUS TIMELINE -->
+                <div class="status-timeline px-2 px-md-4">
+                    {% for st in statuses %}
+                        <div class="timeline-step {% if forloop.counter0 < current_status_index %}completed{% endif %} {% if forloop.counter0 == current_status_index %}active{% endif %}">
+                            <div class="step-icon">
+                                {% if forloop.counter0 <= current_status_index %}
+                                    <i class="fa-solid fa-check"></i>
+                                {% else %}
+                                    {{ forloop.counter }}
+                                {% endif %}
+                            </div>
+                            <div class="step-label">
+                                {{ st }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
             {% endif %}
         </div>
-    </div>
 
-    <div class="row g-4">
-        <!-- PRODUCTS -->
-        <div class="col-lg-8">
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header bg-white py-3">
-                    <h5 class="fw-bold m-0">
-                        Ordered Items
-                    </h5>
-                </div>
+        <div class="row g-4">
+            <!-- PRODUCTS ORDERED -->
+            <div class="col-lg-8">
+                <div class="order-info-card overflow-hidden mb-4">
+                    <div class="order-card-header">
+                        <h5>Ordered Items ({{ items|length }})</h5>
+                    </div>
 
-                <div class="card-body p-0">
                     <div class="table-responsive">
-                        <table class="table align-middle mb-0">
-                            <thead class="table-light">
+                        <table class="table order-table align-middle mb-0">
+                            <thead>
                                 <tr>
                                     <th>Product</th>
                                     <th>Price</th>
-                                    <th>Qty</th>
+                                    <th class="text-center">Qty</th>
                                     <th class="text-end">Subtotal</th>
                                 </tr>
                             </thead>
@@ -115,109 +219,111 @@
                                                     <img
                                                         src="{{ item.product.main_image.url }}"
                                                         alt="{{ item.product.name }}"
-                                                        class="rounded me-3 border"
-                                                        width="50"
-                                                        height="50"
-                                                        style="object-fit: cover;"
+                                                        class="order-item-img me-3"
                                                     >
                                                 {% endif %}
-                                                <span class="fw-semibold">
-                                                    {{ item.product.name }}
-                                                </span>
+                                                <div>
+                                                    <span class="fw-semibold d-block text-dark">
+                                                        {{ item.product.name }}
+                                                    </span>
+                                                    {% if item.product.brand %}
+                                                        <span class="text-muted fs-8">{{ item.product.brand.name }}</span>
+                                                    {% endif %}
+                                                </div>
                                             </div>
                                         </td>
-                                        <td>₹{{ item.price }}</td>
-                                        <td>{{ item.quantity }}</td>
-                                        <td class="text-end fw-bold">₹{{ item.subtotal }}</td>
+                                        <td class="fw-medium">₹{{ item.price }}</td>
+                                        <td class="text-center fw-medium">{{ item.quantity }}</td>
+                                        <td class="text-end fw-bold" style="color: var(--color-forest, #263B35);">₹{{ item.subtotal }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
                     </div>
                 </div>
-            </div>
 
-            <!-- CANCEL ORDER -->
-            {% if can_cancel %}
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-4">
+                <!-- CANCEL ORDER OPTION -->
+                {% if can_cancel %}
+                    <div class="order-info-card p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                             <div>
-                                <h6 class="fw-bold mb-1">Need to cancel this order?</h6>
+                                <h6 class="fw-bold mb-1 text-dark">Need to cancel this order?</h6>
                                 <p class="text-muted small mb-0">
-                                    You can cancel this order while it is {{ order.status|lower }}.
+                                    You can cancel this order while it is {{ order.status|lower }}. Once shipped, cancellation is disabled.
                                 </p>
                             </div>
 
                             <form action="{% url 'cancel_order' order.order_id %}" method="POST" onsubmit="return confirmCancelOrder();">
                                 {% csrf_token %}
-                                <button type="submit" class="btn btn-outline-danger fw-semibold">
+                                <button type="submit" class="btn btn-cancel-action">
                                     <i class="fa-solid fa-xmark me-1"></i>
                                     Cancel Order
                                 </button>
                             </form>
                         </div>
                     </div>
-                </div>
-            {% endif %}
-        </div>
-
-        <!-- RIGHT SIDE -->
-        <div class="col-lg-4">
-            <!-- SHIPPING ADDRESS -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-3">Shipping Address</h5>
-                    <p class="fw-bold mb-1">{{ order.address.full_name }}</p>
-                    <p class="text-muted small mb-1">{{ order.address.address_line }}</p>
-                    <p class="text-muted small mb-1">
-                        {{ order.address.city }}, {{ order.address.state }} - {{ order.address.pincode }}
-                    </p>
-                    <p class="text-muted small mb-0">
-                        <i class="fa-solid fa-phone me-1"></i>
-                        {{ order.address.phone }}
-                    </p>
-                </div>
+                {% endif %}
             </div>
 
-            <!-- PAYMENT -->
-            <div class="card border-0 shadow-sm">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-3">Payment Summary</h5>
-
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="text-muted">Payment Method</span>
-                        <span class="fw-semibold">{{ order.payment_method }}</span>
+            <!-- RIGHT SIDEBAR: SHIPPING & PAYMENT -->
+            <div class="col-lg-4">
+                <!-- SHIPPING ADDRESS -->
+                <div class="order-info-card mb-4 overflow-hidden">
+                    <div class="order-card-header">
+                        <h5>Delivery Address</h5>
                     </div>
-
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="text-muted">Payment Status</span>
-                        {% if order.status == 'Cancelled' %}
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
-                                Cancelled
-                            </span>
-                        {% else %}
-                            <span class="badge bg-light text-dark border">
-                                {{ order.payment_status }}
-                            </span>
-                        {% endif %}
+                    <div class="p-4">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="fa-solid fa-location-dot" style="color: var(--color-bronze, #B18B62);"></i>
+                            <strong class="text-dark">{{ order.address.full_name }}</strong>
+                        </div>
+                        <p class="text-muted small mb-1 ps-4">{{ order.address.address_line }}</p>
+                        <p class="text-muted small mb-2 ps-4">
+                            {{ order.address.city }}, {{ order.address.state }} - {{ order.address.pincode }}
+                        </p>
+                        <p class="text-muted small mb-0 ps-4">
+                            <i class="fa-solid fa-phone me-1"></i>
+                            {{ order.address.phone }}
+                        </p>
                     </div>
+                </div>
 
-                    <hr>
+                <!-- PAYMENT SUMMARY -->
+                <div class="order-info-card overflow-hidden">
+                    <div class="order-card-header">
+                        <h5>Payment Summary</h5>
+                    </div>
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted fs-7">Payment Method</span>
+                            <span class="fw-semibold text-dark fs-7">{{ order.payment_method }}</span>
+                        </div>
 
-                 <div class="mt-3">
-    <div class="fw-bold fs-5">
-        Total <span class="text-primary">₹{{ order.total_amount }}</span>
-    </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted fs-7">Payment Status</span>
+                            {% if order.status == 'Cancelled' %}
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1">
+                                    Cancelled
+                                </span>
+                            {% else %}
+                                <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1">
+                                    {{ order.payment_status }}
+                                </span>
+                            {% endif %}
+                        </div>
 
-    <div class="mt-3">
-        <a href="{% url 'download_invoice' order.order_id %}"
-           class="btn btn-primary fw-semibold">
-            <i class="fa-solid fa-file-invoice me-1"></i>
-            Download Invoice
-        </a>
-    </div>
-</div>
+                        <hr class="my-3" style="border-color: var(--color-beige-border, #E6E1D7);">
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fw-bold text-dark fs-6">Total Amount</span>
+                            <span class="fw-bold fs-5" style="color: var(--color-forest, #263B35);">₹{{ order.total_amount }}</span>
+                        </div>
+
+                        <a href="{% url 'download_invoice' order.order_id %}" class="btn btn-download-inv w-100 justify-content-center">
+                            <i class="fa-solid fa-file-invoice me-1"></i>
+                            Download Invoice
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -226,8 +332,7 @@
 
 <script>
 function confirmCancelOrder() {
-    return confirm("Are you sure you want to cancel this order?");
+    return confirm("Are you sure you want to cancel this order? This action cannot be undone.");
 }
 </script>
-
 {% endblock %}

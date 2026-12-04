@@ -1,104 +1,171 @@
+/* ==========================================================================
+   SHOPNEST — All Categories Modern Editorial Luxury Styles (all_categories.css)
+   Colors: Soft Ivory (#F5F3ED), Forest Green (#263B35), Muted Bronze (#B18B62)
+   ========================================================================== */
+
 :root {
-  --primary-accent: #2563eb;
-  --primary-hover: #1d4ed8;
-  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  --card-shadow-hover: 0 12px 30px rgba(37, 99, 235, 0.15);
+  --primary-accent: #263B35;
+  --primary-hover: #1A2B26;
+  --bronze-accent: #B18B62;
+  --border-beige: #E6E1D7;
+  --bg-ivory: #F5F3ED;
 }
 
 .all-categories-wrapper {
-  background-color: #f8fafc;
+  background-color: var(--bg-ivory);
   min-height: 85vh;
 }
 
-.title-underline {
-  width: 60px;
-  height: 4px;
-  background: var(--primary-accent);
-  border-radius: 2px;
+/* Hero Section */
+.all-cat-hero {
+  background: linear-gradient(135deg, #263B35 0%, #1A2B26 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  margin: 0 1rem;
+  padding: 3rem 1.5rem;
+}
+
+.all-cat-hero .all-cat-title {
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.all-cat-hero .all-cat-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0.5rem auto 1rem;
+}
+
+.section-eyebrow {
+  color: var(--bronze-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.title-divider {
+  width: 50px;
+  height: 3px;
+  background-color: var(--bronze-accent);
+  border-radius: 999px;
 }
 
 /* Category Card */
 .cat-card {
-  border-radius: 16px;
-  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid var(--border-beige);
+  transition: all 0.3s ease;
+  background: #FFFFFF;
   cursor: pointer;
+  padding: 2rem 1.25rem;
+  text-align: center;
 }
 
 .cat-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--card-shadow-hover) !important;
+  transform: translateY(-6px);
+  border-color: var(--bronze-accent);
+  box-shadow: 0 12px 28px rgba(38, 59, 53, 0.12) !important;
 }
 
 .cat-icon-box {
-  width: 70px;
-  height: 70px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background-color: #eff6ff;
+  background-color: rgba(38, 59, 53, 0.07);
   color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
   transition: all 0.3s ease;
-}
-
-.cat-icon {
-  font-size: 1.8rem;
+  border: 2px solid var(--border-beige);
 }
 
 .cat-card:hover .cat-icon-box {
-  background-color: var(--primary-accent);
-  color: #ffffff;
-  transform: scale(1.1) rotate(3deg);
+  background-color: var(--bronze-accent);
+  border-color: var(--bronze-accent);
+  color: #FFFFFF;
+  transform: scale(1.08);
+}
+
+.cat-name {
+  font-family: var(--font-primary, 'Poppins', sans-serif);
+  color: #292B28;
+  transition: color 0.2s ease;
+}
+
+.cat-card:hover .cat-name {
+  color: var(--primary-accent);
 }
 
 .cat-count-badge {
   font-size: 0.72rem;
   font-weight: 600;
+  background-color: rgba(177, 139, 98, 0.15);
+  color: var(--bronze-accent);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
 }
 
-.transition-icon {
-  transition: transform 0.2s ease;
+.cat-explore-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-accent);
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.75rem;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.cat-card:hover .transition-icon {
+.cat-card:hover .cat-explore-link {
+  color: var(--bronze-accent);
   transform: translateX(4px);
 }
 
 /* Brand Card */
 .brand-card {
   border-radius: 12px;
+  border: 1px solid var(--border-beige);
   transition: all 0.25s ease;
-  background: #ffffff;
+  background: #FFFFFF;
+  padding: 1.25rem 0.75rem;
 }
 
 .brand-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
+  border-color: var(--bronze-accent);
+  box-shadow: 0 8px 20px rgba(38, 59, 53, 0.08) !important;
 }
 
 .brand-avatar-box {
-  height: 60px;
+  height: 55px;
   width: 100%;
-}
-
-.brand-logo-img {
-  max-height: 50px;
-  max-width: 80%;
-  object-fit: contain;
-}
-
-.brand-letter-circle {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.fs-7 {
-  font-size: 0.75rem;
+.brand-logo-img {
+  max-height: 48px;
+  max-width: 80%;
+  object-fit: contain;
+}
+
+.brand-letter-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--primary-accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
