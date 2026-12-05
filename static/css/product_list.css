@@ -85,6 +85,11 @@
     background-color: #FFFFFF;
     border: 1px solid #E6E1D7 !important;
     border-radius: 14px;
+    min-width: 0;
+}
+
+.product-card .card-body {
+    min-width: 0;
 }
 
 .product-card:hover {
@@ -178,6 +183,14 @@
 }
 
 /* Card Buttons */
+.product-card .btn {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
 .product-card .btn-primary {
     background-color: var(--color-forest, #263B35) !important;
     border-color: var(--color-forest, #263B35) !important;
@@ -232,5 +245,42 @@
     .offcanvas-start {
         width: 320px !important;
         background-color: #F5F3ED;
+    }
+}
+
+/* Mobile Product Card Polish (< 768px) */
+@media (max-width: 767.98px) {
+    .product-card .card-body {
+        padding: 0.75rem !important;
+    }
+
+    .product-card h6 {
+        font-size: 0.86rem;
+    }
+
+    .product-card .fs-5 {
+        font-size: 1.02rem !important;
+    }
+
+    .product-card .fs-7 {
+        font-size: 0.75rem !important;
+    }
+
+    .product-card .btn {
+        font-size: 0.78rem;
+        padding: 0.45rem 0.6rem;
+        min-height: 36px;
+    }
+
+    .btn-wishlist {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+    }
+
+    .badge-stock-in,
+    .badge-stock-out {
+        font-size: 0.66rem;
+        padding: 2px 7px;
     }
 }

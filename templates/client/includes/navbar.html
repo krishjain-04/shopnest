@@ -31,7 +31,7 @@
 
             <!-- BRAND LOGO -->
             <a class="navbar-brand d-flex align-items-center me-3" href="{% url 'product_list' %}">
-                <img src="{% static 'images/shopnest-logo.png' %}" alt="SHOPNEST" class="shopy"
+                <img src="{% static 'images/shopnest-new-logo-1.png' %}" alt="SHOPNEST" class="shopy"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="d-none align-items-center gap-2 brand-fallback-logo">
                     <span style="font-size: 1.8rem; color: #B18B62;"><i class="fa-solid fa-bag-shopping"></i></span>
@@ -51,27 +51,27 @@
                 <a href="{% url 'wishlist_detail' %}"
                     class="mobile-nav-icon position-relative text-dark text-decoration-none" title="Wishlist">
                     <i class="fa-regular fa-heart"></i>
-                   <span id="mobile-wishlist-count"
+                    
+<span id="mobile-wishlist-count"
       class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-      {% if wishlist_count <= 0 %}
-      style="display: none;"
-      {% endif %}>
+      {% if wishlist_count <= 0 %}style="display: none;"{% endif %}>
     {{ wishlist_count }}
 </span>
+
                 </a>
 
-                <!-- CART -->
-                <a href="{% url 'cart_view' %}" class="mobile-nav-icon position-relative text-dark text-decoration-none"
-                    title="Shopping Cart">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span id="mobile-cart-count"
-                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                         {% if cart_count <= 0 %}
-                         style="display: none;" 
-                         {% endif %}>
-                        {{ cart_count }}
-                    </span>
-                </a>
+<!-- CART -->
+<a href="{% url 'cart_view' %}"
+   class="mobile-nav-icon position-relative text-dark text-decoration-none"
+   title="Shopping Cart">
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span id="mobile-cart-count"
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          {% if cart_count <= 0 %}style="display: none;"{% endif %}>
+        {{ cart_count }}
+    </span>
+</a>
+
 
                 <!-- USER -->
                 <div class="dropdown">
@@ -210,35 +210,37 @@
                     </div>
 
                     <!-- WISHLIST -->
-                        <!-- WISHLIST -->
-                    <a href="{% url 'wishlist_detail' %}" class="editorial-nav-action text-decoration-none"
-                        title="Wishlist">
-                        <div class="action-icon-wrap position-relative">
-                            <i class="fa-regular fa-heart"></i>
-                            <span id="navbar-wishlist-count"
-                                class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle"
-                                {% if wishlist_count <= 0 %}style="display: none;" {% endif %}>
-                                {{ wishlist_count }}
-                            </span>
-                        </div>
-                        <span class="action-label">Wishlist</span>
-                    </a>
+                    
+<!-- WISHLIST -->
+<a href="{% url 'wishlist_detail' %}" class="editorial-nav-action text-decoration-none" title="Wishlist">
+    <div class="action-icon-wrap position-relative">
+        <i class="fa-regular fa-heart"></i>
+        <span id="navbar-wishlist-count"
+              class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle"
+              {% if wishlist_count <= 0 %}style="display: none;"{% endif %}>
+            {{ wishlist_count }}
+        </span>
+    </div>
+    <span class="action-label">Wishlist</span>
+</a>
 
 
 
-                    <!-- CART -->
-                    <a href="{% url 'cart_view' %}" class="editorial-nav-action text-decoration-none"
-                        title="Shopping Cart">
-                        <div class="action-icon-wrap position-relative">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                           <span id="mobile-cart-count"
-      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-      {% if cart_count <= 0 %}style="display: none;"{% endif %}>
-    {{ cart_count }}
-</span>
-                        </div>
-                        <span class="action-label">Cart</span>
-                    </a>
+
+                  
+<!-- CART -->
+<a href="{% url 'cart_view' %}" class="editorial-nav-action text-decoration-none" title="Shopping Cart">
+    <div class="action-icon-wrap position-relative">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span id="navbar-cart-count"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              {% if cart_count <= 0 %}style="display: none;"{% endif %}>
+            {{ cart_count }}
+        </span>
+    </div>
+    <span class="action-label">Cart</span>
+</a>
+
 
                 </div>
 

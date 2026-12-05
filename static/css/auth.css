@@ -42,7 +42,7 @@
     position: absolute;
     inset: 0;
     background-image: radial-gradient(circle at 20% 20%, rgba(177, 139, 98, 0.15) 0%, transparent 40%),
-                      radial-gradient(circle at 80% 80%, rgba(177, 139, 98, 0.12) 0%, transparent 40%);
+        radial-gradient(circle at 80% 80%, rgba(177, 139, 98, 0.12) 0%, transparent 40%);
     opacity: 0.8;
 }
 
@@ -85,13 +85,94 @@
     text-transform: uppercase;
 }
 
+/* Light Cream Brand Panel Variant (Login Page) */
+.auth-brand-panel--light {
+    background: linear-gradient(155deg, #FAF8F3 0%, #F7F5EF 55%, #EFECE3 100%);
+    color: var(--color-charcoal, #292B28);
+    border-right: 1px solid #E6E1D7;
+    padding: 3.25rem 2.25rem;
+}
+
+.auth-brand-panel--light::before {
+    background-image: radial-gradient(circle at 18% 20%, rgba(177, 139, 98, 0.14) 0%, transparent 45%),
+                      radial-gradient(circle at 85% 82%, rgba(38, 59, 53, 0.06) 0%, transparent 45%);
+    opacity: 1;
+}
+
+.auth-brand-panel--light::after {
+    border: 1px solid rgba(177, 139, 98, 0.28);
+}
+
+.auth-brand-panel--light .auth-brand-inner {
+    width: 100%;
+}
+
+.auth-brand-logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.auth-brand-logo {
+    height: 62px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.auth-brand-divider {
+    width: 48px;
+    height: 2px;
+    background-color: var(--color-bronze, #B18B62);
+    opacity: 0.75;
+    margin: 1rem auto;
+    border-radius: 999px;
+}
+
+.auth-brand-panel--light .auth-brand-tagline {
+    color: var(--color-forest, #263B35);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+}
+
+.auth-brand-subtext {
+    color: var(--color-muted, #77766F);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
 /* Right Form Panel */
 .auth-form-panel {
     padding: 3rem 2.5rem;
     background-color: #FFFFFF;
 }
 
+@media (max-width: 991.98px) {
+    .auth-brand-panel--light {
+        border-right: none;
+        border-bottom: 1px solid #E6E1D7;
+        padding: 2.25rem 1.5rem;
+    }
+
+    .auth-brand-logo {
+        height: 52px;
+    }
+}
+
 @media (max-width: 575.98px) {
+    .auth-brand-panel--light {
+        padding: 1.85rem 1.25rem;
+    }
+
+    .auth-brand-logo {
+        height: 44px;
+    }
+
     .auth-form-panel {
         padding: 2rem 1.5rem;
     }

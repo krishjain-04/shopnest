@@ -467,7 +467,7 @@ img {
 }
 
 .navbar-brand .shopy {
-    height: 55px !important;
+    height:75px !important;
     width: auto !important;
     display: block !important;
     object-fit: contain;
@@ -475,7 +475,7 @@ img {
 
 @media (max-width: 576px) {
     .navbar-brand .shopy {
-        height: 40px;
+        height:60px;
     }
 }
 

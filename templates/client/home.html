@@ -13,11 +13,11 @@
 {% if sliders %}
 <section class="hn-hero-section">
     <div id="shopNestHeroSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000"
-        data-bs-pause="false">
+        data-bs-pause="false" data-bs-touch="true">
 
-        <!-- Elegant Dot Indicators -->
+        <!-- Elegant Dot Indicators (hidden on mobile, visible on md+ screens) -->
 
-        <div class="carousel-indicators hn-hero-indicators">
+        <div class="carousel-indicators hn-hero-indicators d-none d-md-flex">
             {% for slider in sliders %}
 
             {% if forloop.first %}
@@ -42,7 +42,7 @@
             {% for slider in sliders %}
             <div class="carousel-item {% if forloop.first %}active{% endif %}">
 
-                <img src="{{ slider.image.url }}" class="d-block w-100 hn-hero-img" alt="{{ slider.title }}">
+                <img src="{{ slider.image.url }}" class="d-block w-100 hn-hero-img" alt="{{ slider.title }}" draggable="false">
 
                 <!-- Luxury Gradient Overlay -->
                 <div class="hn-hero-overlay"></div>
@@ -96,14 +96,14 @@
             {% endfor %}
         </div>
 
-        <!-- Custom Prev Arrow -->
-        <button class="hn-arrow hn-arrow-prev" type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide="prev"
+        <!-- Custom Prev Arrow (hidden on mobile, visible on md+ screens) -->
+        <button class="hn-arrow hn-arrow-prev d-none d-md-flex" type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide="prev"
             aria-label="Previous slide">
             <i class="fa-solid fa-chevron-left"></i>
         </button>
 
-        <!-- Custom Next Arrow -->
-        <button class="hn-arrow hn-arrow-next" type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide="next"
+        <!-- Custom Next Arrow (hidden on mobile, visible on md+ screens) -->
+        <button class="hn-arrow hn-arrow-next d-none d-md-flex" type="button" data-bs-target="#shopNestHeroSlider" data-bs-slide="next"
             aria-label="Next slide">
             <i class="fa-solid fa-chevron-right"></i>
         </button>
@@ -345,65 +345,73 @@
 <!-- =========================================================
      7. WHY CHOOSE SHOPNEST
 ========================================================= -->
-<section class="hn-why-section py-5">
+<section class="hn-why-section py-4 py-md-5">
     <div class="container">
 
-        <div class="text-center mb-5">
+        <div class="hn-why-header text-center mb-4 mb-md-5">
             <span class="hn-eyebrow text-uppercase fw-bold"
                 style="color: var(--color-bronze, #B18B62); font-size: 0.78rem; letter-spacing: 1.5px;">OUR
                 PROMISE</span>
-            <h2 class="hn-section-title mt-2 mb-2"
-                style="font-family: var(--font-heading, 'Playfair Display', serif); font-size: 2.2rem; font-weight: 700; color: #263B35;">
+            <h2 class="hn-section-title hn-why-title mt-2 mb-2"
+                style="font-family: var(--font-heading, 'Playfair Display', serif); font-weight: 700; color: #263B35;">
                 Why Choose SHOPNEST
             </h2>
-            <p class="text-muted mx-auto" style="max-width: 540px;">
+            <p class="hn-why-subtitle text-muted mx-auto mb-0" style="max-width: 540px;">
                 We go beyond just selling products — we build trust, deliver curated quality, and create an experience
                 worth coming back for.
             </p>
         </div>
 
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-3">
-                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
-                    <div class="hn-why-icon-circle mx-auto mb-3">
+        <div class="row g-3 g-md-4">
+            <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
+                <div class="hn-why-card w-100 h-100 p-3 p-sm-4 rounded-4 bg-white border shadow-sm d-flex flex-row flex-sm-column align-items-center text-start text-sm-center gap-3 gap-sm-0">
+                    <div class="hn-why-icon-circle flex-shrink-0 mx-sm-auto mb-sm-3">
                         <i class="fa-solid fa-medal"></i>
                     </div>
-                    <h5 class="fw-bold mb-2">Premium Quality</h5>
-                    <p class="text-muted small mb-0">Every product is hand-verified to meet our high quality standards
-                        before listing.</p>
+                    <div class="hn-why-content">
+                        <h5 class="hn-why-card-title fw-bold mb-1 mb-sm-2">Premium Quality</h5>
+                        <p class="hn-why-card-text text-muted small mb-0">Every product is hand-verified to meet our high quality standards
+                            before listing.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
-                    <div class="hn-why-icon-circle mx-auto mb-3">
+            <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
+                <div class="hn-why-card w-100 h-100 p-3 p-sm-4 rounded-4 bg-white border shadow-sm d-flex flex-row flex-sm-column align-items-center text-start text-sm-center gap-3 gap-sm-0">
+                    <div class="hn-why-icon-circle flex-shrink-0 mx-sm-auto mb-sm-3">
                         <i class="fa-solid fa-tags"></i>
                     </div>
-                    <h5 class="fw-bold mb-2">Best Price Guarantee</h5>
-                    <p class="text-muted small mb-0">We match the best market prices so you always get the most value
-                        for your money.</p>
+                    <div class="hn-why-content">
+                        <h5 class="hn-why-card-title fw-bold mb-1 mb-sm-2">Best Price Guarantee</h5>
+                        <p class="hn-why-card-text text-muted small mb-0">We match the best market prices so you always get the most value
+                            for your money.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
-                    <div class="hn-why-icon-circle mx-auto mb-3">
+            <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
+                <div class="hn-why-card w-100 h-100 p-3 p-sm-4 rounded-4 bg-white border shadow-sm d-flex flex-row flex-sm-column align-items-center text-start text-sm-center gap-3 gap-sm-0">
+                    <div class="hn-why-icon-circle flex-shrink-0 mx-sm-auto mb-sm-3">
                         <i class="fa-solid fa-thumbs-up"></i>
                     </div>
-                    <h5 class="fw-bold mb-2">Trusted by Thousands</h5>
-                    <p class="text-muted small mb-0">Thousands of happy customers shop with us daily — your satisfaction
-                        is our priority.</p>
+                    <div class="hn-why-content">
+                        <h5 class="hn-why-card-title fw-bold mb-1 mb-sm-2">Trusted by Thousands</h5>
+                        <p class="hn-why-card-text text-muted small mb-0">Thousands of happy customers shop with us daily — your satisfaction
+                            is our priority.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="hn-why-card p-4 rounded-4 bg-white border shadow-sm text-center h-100">
-                    <div class="hn-why-icon-circle mx-auto mb-3">
+            <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
+                <div class="hn-why-card w-100 h-100 p-3 p-sm-4 rounded-4 bg-white border shadow-sm d-flex flex-row flex-sm-column align-items-center text-start text-sm-center gap-3 gap-sm-0">
+                    <div class="hn-why-icon-circle flex-shrink-0 mx-sm-auto mb-sm-3">
                         <i class="fa-solid fa-leaf"></i>
                     </div>
-                    <h5 class="fw-bold mb-2">Eco-Conscious</h5>
-                    <p class="text-muted small mb-0">We use sustainable packaging and partner with eco-responsible
-                        brands and suppliers.</p>
+                    <div class="hn-why-content">
+                        <h5 class="hn-why-card-title fw-bold mb-1 mb-sm-2">Eco-Conscious</h5>
+                        <p class="hn-why-card-text text-muted small mb-0">We use sustainable packaging and partner with eco-responsible
+                            brands and suppliers.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -514,8 +522,75 @@
             .finally(function () { button.disabled = false; });
     }
 
-    /* Add to Cart Ajax */
+    /* Hero Slider: Auto-slide & Mobile Touch/Swipe Support */
     document.addEventListener('DOMContentLoaded', function () {
+        const heroSliderEl = document.getElementById('shopNestHeroSlider');
+        if (heroSliderEl && typeof bootstrap !== 'undefined') {
+            const heroCarousel = bootstrap.Carousel.getOrCreateInstance(heroSliderEl, {
+                interval: 4000,
+                ride: 'carousel',
+                pause: false,
+                touch: true
+            });
+
+            const slideCount = heroSliderEl.querySelectorAll('.carousel-item').length;
+            if (slideCount > 1) {
+                heroCarousel.cycle();
+
+                let touchStartX = 0;
+                let touchStartY = 0;
+                let touchLastX = 0;
+                let touchLastY = 0;
+                let isSwiping = false;
+                let slideTriggeredDuringTouch = false;
+
+                heroSliderEl.addEventListener('slide.bs.carousel', function () {
+                    slideTriggeredDuringTouch = true;
+                });
+
+                heroSliderEl.addEventListener('touchstart', function (e) {
+                    if (!e.touches || e.touches.length !== 1) {
+                        isSwiping = false;
+                        return;
+                    }
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                    touchLastX = touchStartX;
+                    touchLastY = touchStartY;
+                    isSwiping = true;
+                    slideTriggeredDuringTouch = false;
+                }, { passive: true });
+
+                heroSliderEl.addEventListener('touchmove', function (e) {
+                    if (!isSwiping || !e.touches || e.touches.length !== 1) { return; }
+                    touchLastX = e.touches[0].clientX;
+                    touchLastY = e.touches[0].clientY;
+                }, { passive: true });
+
+                heroSliderEl.addEventListener('touchend', function (e) {
+                    if (!isSwiping) { return; }
+                    isSwiping = false;
+
+                    const endX = (e.changedTouches && e.changedTouches.length) ? e.changedTouches[0].clientX : touchLastX;
+                    const endY = (e.changedTouches && e.changedTouches.length) ? e.changedTouches[0].clientY : touchLastY;
+                    const deltaX = endX - touchStartX;
+                    const deltaY = endY - touchStartY;
+
+                    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        setTimeout(function () {
+                            if (slideTriggeredDuringTouch) { return; }
+                            if (deltaX < 0) {
+                                heroCarousel.next();
+                            } else {
+                                heroCarousel.prev();
+                            }
+                        }, 30);
+                    }
+                }, { passive: true });
+            }
+        }
+
+        /* Add to Cart Ajax */
         document.querySelectorAll('.home-add-to-cart-form').forEach(function (form) {
             form.addEventListener('submit', function (e) {
                 e.preventDefault();

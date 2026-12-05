@@ -12,15 +12,17 @@
     <div class="container d-flex justify-content-center">
         <div class="auth-split-card d-flex flex-column flex-lg-row">
 
-            <!-- LEFT: BOTANICAL LUXURY BRAND PANEL -->
-            <div class="col-lg-5 auth-brand-panel">
+            <!-- LEFT: EDITORIAL CREAM BRAND PANEL -->
+            <div class="col-lg-5 auth-brand-panel auth-brand-panel--light">
                 <div class="auth-brand-inner">
-                    <div class="auth-brand-icon">
-                        <i class="fa-solid fa-bag-shopping"></i>
+                    <div class="auth-brand-logo-wrap mx-auto">
+                        <img src="{% static 'images/shopnest-new-logo-1.png' %}"
+                             alt="SHOPNEST"
+                             class="auth-brand-logo">
                     </div>
-                    <h2 class="auth-brand-title">SHOPNEST</h2>
-                    <p class="auth-brand-tagline">Shop Smart. Live Better.</p>
-                    <p class="small text-white-50 mt-3 d-none d-lg-block" style="max-width: 240px; margin: 0 auto; line-height: 1.6;">
+                    <div class="auth-brand-divider"></div>
+                    <p class="auth-brand-tagline mb-2">Shop Smart. Live Better.</p>
+                    <p class="auth-brand-subtext d-none d-lg-block mb-0">
                         Your portal to curated elegance, timeless essentials, and modern luxury.
                     </p>
                 </div>
@@ -33,29 +35,35 @@
                     <p class="auth-subtitle">Login to your account to continue</p>
 
                     {% if messages %}
-                        {% for message in messages %}
-                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 mb-3 small" role="alert">
-                                {{ message }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        {% endfor %}
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 mb-3 small"
+                        role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
                     {% endif %}
 
                     <form method="POST">
                         {% csrf_token %}
                         <div class="mb-3">
                             <label for="username" class="form-label">Email or Username</label>
-                            <input type="text" name="username" class="form-control" id="username" placeholder="Enter username or email" required autofocus>
+                            <input type="text" name="username" class="form-control" id="username"
+                                placeholder="Enter username or email" required autofocus>
                         </div>
 
                         <div class="mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <label for="password" class="form-label mb-0">Password</label>
-                                <a href="{% url 'forgot_password' %}" class="small text-decoration-none" style="color: var(--color-bronze, #B18B62); font-weight: 500;">Forgot Password?</a>
+                                <a href="{% url 'forgot_password' %}" class="small text-decoration-none"
+                                    style="color: var(--color-bronze, #B18B62); font-weight: 500;">Forgot Password?</a>
                             </div>
                             <div class="input-group">
-                                <input type="password" name="password" class="form-control" id="password" placeholder="Enter password" required>
-                                <button class="btn btn-outline-secondary input-group-text-btn" type="button" onclick="togglePassword('password', 'loginToggleIcon')" aria-label="Toggle password view">
+                                <input type="password" name="password" class="form-control" id="password"
+                                    placeholder="Enter password" required>
+                                <button class="btn btn-outline-secondary input-group-text-btn" type="button"
+                                    onclick="togglePassword('password', 'loginToggleIcon')"
+                                    aria-label="Toggle password view">
                                     <i class="fa-regular fa-eye" id="loginToggleIcon"></i>
                                 </button>
                             </div>
@@ -71,8 +79,9 @@
 
                     <div class="text-center mt-4 pt-2 border-top" style="border-color: #E6E1D7 !important;">
                         <p class="text-muted small mb-0">
-                            Don't have an account? 
-                            <a href="{% url 'register' %}" class="fw-bold text-decoration-none" style="color: var(--color-forest, #263B35);">Register now</a>
+                            Don't have an account?
+                            <a href="{% url 'register' %}" class="fw-bold text-decoration-none"
+                                style="color: var(--color-forest, #263B35);">Register now</a>
                         </p>
                     </div>
                 </div>
@@ -83,16 +92,16 @@
 </div>
 
 <script>
-function togglePassword(inputId, iconId) {
-    const input = document.getElementById(inputId);
-    const icon = document.getElementById(iconId);
-    if (input.type === 'password') {
-        input.type = 'text';
-        icon.classList.replace('fa-eye', 'fa-eye-slash');
-    } else {
-        input.type = 'password';
-        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    function togglePassword(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
     }
-}
 </script>
 {% endblock %}

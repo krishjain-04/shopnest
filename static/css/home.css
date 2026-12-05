@@ -12,6 +12,10 @@
     overflow: hidden;
 }
 
+#shopNestHeroSlider {
+    touch-action: pan-y;
+}
+
 #shopNestHeroSlider .carousel-item {
     position: relative;
     height: 520px;
@@ -24,20 +28,15 @@
     }
 }
 
-@media (max-width: 575.98px) {
-    #shopNestHeroSlider .carousel-item {
-        height: 320px;
-    }
-}
-
-
-
 .hn-hero-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
     filter: brightness(1.15) contrast(1.05) saturate(1.08);
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
 }
 
 .hn-hero-overlay {
@@ -48,6 +47,7 @@
             rgba(38, 59, 53, 0.12) 50%,
             rgba(38, 59, 53, 0.02) 100%);
     z-index: 1;
+    pointer-events: none;
 }
 
 
@@ -176,6 +176,62 @@
     background-color: #B18B62;
 }
 
+/* Mobile-only Hero Slider Responsiveness (< 768px) */
+@media (max-width: 767.98px) {
+    #shopNestHeroSlider .carousel-item {
+        height: 340px;
+    }
+
+    .hn-arrow,
+    .hn-hero-indicators {
+        display: none !important;
+    }
+
+    .hn-hero-overlay {
+        background: linear-gradient(90deg,
+                rgba(38, 59, 53, 0.38) 0%,
+                rgba(38, 59, 53, 0.16) 65%,
+                rgba(38, 59, 53, 0.04) 100%);
+    }
+
+    .hn-hero-title {
+        font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+        margin-bottom: 0.6rem;
+    }
+
+    .hn-hero-desc {
+        font-size: 0.9rem;
+        margin-bottom: 1.15rem;
+        max-width: 92%;
+    }
+
+    .hn-hero-btn {
+        font-size: 0.85rem;
+        padding: 0.55rem 1.35rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #shopNestHeroSlider .carousel-item {
+        height: clamp(230px, 58vw, 290px);
+    }
+
+    .hn-hero-title {
+        font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+        margin-bottom: 0.5rem;
+    }
+
+    .hn-hero-desc {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .hn-hero-btn {
+        font-size: 0.82rem;
+        padding: 0.5rem 1.2rem;
+    }
+}
+
 
 /* --------------------------------------------------------------------------
    2. BENEFITS STRIP
@@ -267,6 +323,7 @@
     background-color: #FFFFFF;
     border: 1px solid #E6E1D7 !important;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 0;
 }
 
 .hn-product-card:hover {
@@ -289,6 +346,121 @@
 
 .hn-product-card:hover .hn-product-img {
     transform: scale(1.05);
+}
+
+.hn-product-body {
+    min-width: 0;
+}
+
+.hn-product-brand {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    min-height: 1.2em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hn-product-name {
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.hn-product-name .line-clamp-2 {
+    min-height: 2.7em;
+    line-height: 1.35;
+}
+
+.hn-product-rating {
+    font-size: 0.82rem;
+    min-height: 1.35em;
+}
+
+.hn-product-price {
+    min-height: 1.85rem;
+}
+
+.hn-price-current {
+    color: var(--color-forest, #263B35);
+    font-size: 1.15rem;
+    line-height: 1.2;
+}
+
+.hn-price-old {
+    font-size: 0.82rem;
+}
+
+.hn-discount-badge {
+    background-color: rgba(177, 139, 98, 0.15);
+    color: #B18B62;
+    font-weight: 700;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+/* Card Action Buttons */
+.hn-btn-cart,
+.hn-btn-buynow,
+.hn-btn-outstock {
+    min-height: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1.2;
+    font-size: 0.84rem;
+    padding: 0 0.85rem;
+    transition: all 0.22s ease;
+}
+
+.hn-btn-cart {
+    background-color: var(--color-forest, #263B35);
+    border: 1px solid var(--color-forest, #263B35);
+    color: #FFFFFF !important;
+}
+
+.hn-btn-cart:hover:not(:disabled) {
+    background-color: #1A2B26;
+    border-color: #1A2B26;
+    color: #FFFFFF !important;
+}
+
+.hn-btn-buynow {
+    background-color: var(--color-bronze, #B18B62);
+    border: 1px solid var(--color-bronze, #B18B62);
+    color: #FFFFFF !important;
+}
+
+.hn-btn-buynow:hover {
+    background-color: #9A744E;
+    border-color: #9A744E;
+    color: #FFFFFF !important;
+}
+
+@media (min-width: 768px) {
+    .home-add-to-cart-form {
+        flex: 1 1 0%;
+        min-width: 0;
+    }
+
+    .hn-btn-buynow {
+        flex: 0 0 auto;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .hn-card-btn-group {
+        gap: 0.4rem !important;
+    }
+
+    .hn-btn-cart,
+    .hn-btn-buynow {
+        font-size: 0.76rem;
+        padding: 0 0.52rem;
+    }
 }
 
 /* Wishlist Button */
@@ -347,17 +519,103 @@
     overflow: hidden;
 }
 
+@media (max-width: 767.98px) {
+    .hn-product-img-wrap {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .hn-product-body {
+        padding: 0.75rem !important;
+    }
+
+    .hn-product-brand {
+        font-size: 0.68rem;
+    }
+
+    .hn-product-name {
+        font-size: 0.86rem;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .hn-product-rating {
+        font-size: 0.76rem;
+        margin-bottom: 0.45rem !important;
+    }
+
+    .hn-product-price {
+        gap: 0.3rem 0.45rem !important;
+        margin-bottom: 0.65rem !important;
+        min-height: 1.6rem;
+    }
+
+    .hn-price-current {
+        font-size: 1.02rem;
+    }
+
+    .hn-price-old {
+        font-size: 0.75rem;
+    }
+
+    .hn-discount-badge {
+        font-size: 0.65rem;
+        padding: 2px 6px !important;
+    }
+
+    .hn-wishlist-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+    }
+
+    .hn-badge-in,
+    .hn-badge-out {
+        font-size: 0.66rem;
+        padding: 2px 7px;
+    }
+
+    .hn-btn-cart,
+    .hn-btn-buynow,
+    .hn-btn-outstock {
+        width: 100%;
+        height: 38px;
+        min-height: 38px;
+        font-size: 0.8rem;
+        padding: 0 0.65rem;
+    }
+}
+
 /* --------------------------------------------------------------------------
    5. WHY CHOOSE SHOPNEST
    -------------------------------------------------------------------------- */
+.hn-why-title {
+    font-size: 2.2rem;
+}
+
 .hn-why-card {
     border-color: #E6E1D7 !important;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 0;
 }
 
 .hn-why-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(38, 59, 53, 0.1) !important;
+}
+
+.hn-why-content {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.hn-why-card-title {
+    color: var(--color-charcoal, #292B28);
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+.hn-why-card-text {
+    line-height: 1.55;
 }
 
 .hn-why-icon-circle {
@@ -376,6 +634,32 @@
 .hn-why-card:hover .hn-why-icon-circle {
     background-color: var(--color-bronze, #B18B62);
     color: #FFFFFF;
+}
+
+@media (max-width: 575.98px) {
+    .hn-why-title {
+        font-size: clamp(1.55rem, 5.5vw, 1.9rem);
+    }
+
+    .hn-why-subtitle {
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+
+    .hn-why-icon-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.15rem;
+    }
+
+    .hn-why-card-title {
+        font-size: 1rem;
+    }
+
+    .hn-why-card-text {
+        font-size: 0.85rem !important;
+        line-height: 1.5;
+    }
 }
 
 /* --------------------------------------------------------------------------
